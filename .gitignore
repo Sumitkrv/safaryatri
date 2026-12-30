@@ -28,3 +28,25 @@ dist/
 
 # Local pre-transformation backup of images and source
 asset-backup-phase08/
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
