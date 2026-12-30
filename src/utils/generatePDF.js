@@ -1,17 +1,22 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import indiaDestinations, { getStats } from '../data/indiaDestinations';
+import indiaDestinations, { getStats } from '../data/indiaDestinations.js';
+import { BUSINESS } from '../config/business.js';
+import { PDF_RGB } from '../design-system/tokens.js';
+import { ADMIN_TYPES, STATE_ADMIN_META } from '../domain/travelSchema.js';
 
 export function generateIndiaDestinationsPDF() {
-  const doc = new jsPDF('p', 'mm', 'a4');
+  const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
   const pageWidth = doc.internal.pageSize.getWidth();
   const stats = getStats(indiaDestinations);
 
-  // ── Colors ──
-  const teal = [0, 207, 200];
-  const darkSlate = [15, 23, 42];
-  const gray = [100, 116, 139];
-  const lightBg = [248, 250, 252];
+  // ── Brand Palette (Phase 04) ──
+  const teal = PDF_RGB.gold;           // champagne gold accent on dark surfaces
+  const darkSlate = PDF_RGB.forestDeep;// deep forest green header/cover
+  const gray = PDF_RGB.muted;          // muted sage-slate body copy
+  const lightBg = PDF_RGB.ivory;       // warm ivory table stripes
+  const terracotta = PDF_RGB.terracotta;
+  const charcoal = PDF_RGB.charcoal;
 
   // ── Cover Page ──
   doc.setFillColor(...darkSlate);
@@ -27,35 +32,38 @@ export function generateIndiaDestinationsPDF() {
   doc.setTextColor(255, 255, 255);
   doc.text('Explore India', pageWidth / 2, 80, { align: 'center' });
 
-  doc.setFontSize(16);
+  doc.setFontSize(13);
   doc.setTextColor(...teal);
-  doc.text('Complete Tourist Destinations Guide', pageWidth / 2, 95, { align: 'center' });
+  doc.text(`Tourist Destinations Guide — ${stats.totalStates} States & ${stats.totalUnionTerritories} Union Territories`, pageWidth / 2, 95, { align: 'center' });
 
   // Decorative line
   doc.setDrawColor(...teal);
   doc.setLineWidth(0.5);
   doc.line(pageWidth / 2 - 40, 105, pageWidth / 2 + 40, 105);
 
-  // Stats
+  // Stats (accurately separates states and union territories)
+  const regionSummary = `${stats.totalStates} States & ${stats.totalUnionTerritories} Union Territories  •  ${stats.totalCities} Locations  •  ${stats.totalPlaces} Attractions`;
   doc.setFontSize(12);
   doc.setTextColor(200, 200, 200);
-  doc.text(`${stats.totalStates} States  •  ${stats.totalCities} Cities  •  ${stats.totalPlaces}+ Tourist Places`, pageWidth / 2, 120, { align: 'center' });
+  doc.text(regionSummary, pageWidth / 2, 120, { align: 'center' });
 
-  // State list on cover
-  doc.setFontSize(11);
+  // State list on cover (compact 3-column grid supporting all 36 entities)
+  doc.setFontSize(9.5);
   doc.setTextColor(180, 180, 180);
-  const stateNames = indiaDestinations.map(s => `${s.icon} ${s.state}`);
-  let yPos = 145;
-  stateNames.forEach(name => {
-    doc.text(name, pageWidth / 2, yPos, { align: 'center' });
-    yPos += 10;
+  const rows = Math.ceil(indiaDestinations.length / 3);
+  indiaDestinations.forEach((s, i) => {
+    const label = s.state.length > 26 ? 'DNH & Daman and Diu' : s.state;
+    doc.text(label, pageWidth * (1 + 2 * Math.floor(i / rows)) / 6, 138 + (i % rows) * 8.2, { align: 'center' });
   });
 
   // Footer
   doc.setFontSize(9);
   doc.setTextColor(120, 120, 120);
-  doc.text('Safar Hamara — Your Gateway to Incredible India', pageWidth / 2, 260, { align: 'center' });
-  doc.text(`Generated on ${new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}`, pageWidth / 2, 268, { align: 'center' });
+  doc.text('Safar Hamara — Curated India Destinations Guide', pageWidth / 2, 256, { align: 'center' });
+  doc.setFontSize(7.5);
+  doc.text('Curated catalog covering all 28 Indian States & 8 Union Territories (not exhaustive of every attraction).', pageWidth / 2, 263, { align: 'center' });
+  doc.setFontSize(9);
+  doc.text(`Generated on ${new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}`, pageWidth / 2, 271, { align: 'center' });
 
   // Bottom bar
   doc.setFillColor(...teal);
@@ -75,11 +83,13 @@ export function generateIndiaDestinationsPDF() {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(24);
     doc.setTextColor(255, 255, 255);
-    doc.text(`${state.icon} ${state.state}`, 15, 22);
+    doc.text(state.state, 15, 22);
 
     doc.setFontSize(10);
     doc.setTextColor(...teal);
-    doc.text(state.nickname, 15, 32);
+    const adminType = state.administrativeType || STATE_ADMIN_META[state.state]?.administrativeType || ADMIN_TYPES.STATE;
+    const adminLabel = adminType === ADMIN_TYPES.UNION_TERRITORY ? 'UNION TERRITORY' : 'STATE';
+    doc.text(`${adminLabel}  •  ${state.nickname}`, 15, 32);
 
     doc.setFontSize(9);
     doc.setTextColor(180, 180, 180);
@@ -106,7 +116,7 @@ export function generateIndiaDestinationsPDF() {
       }
 
       // City sub-header
-      doc.setFillColor(240, 253, 252);
+      doc.setFillColor(...PDF_RGB.sageSoft);
       doc.rect(15, tableStartY - 5, pageWidth - 30, 12, 'F');
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
@@ -137,18 +147,18 @@ export function generateIndiaDestinationsPDF() {
         styles: {
           fontSize: 8,
           cellPadding: 2.5,
-          lineColor: [226, 232, 240],
+          lineColor: PDF_RGB.border,
           lineWidth: 0.2,
-          textColor: [30, 41, 59],
+          textColor: charcoal,
         },
         headStyles: {
           fillColor: darkSlate,
-          textColor: [255, 255, 255],
+          textColor: PDF_RGB.ivory,
           fontStyle: 'bold',
           fontSize: 8,
         },
         columnStyles: {
-          0: { cellWidth: 8, halign: 'center', fontStyle: 'bold', textColor: teal },
+          0: { cellWidth: 8, halign: 'center', fontStyle: 'bold', textColor: terracotta },
           1: { cellWidth: 38, fontStyle: 'bold' },
           2: { cellWidth: 'auto' },
           3: { cellWidth: 22, halign: 'center', fontSize: 7, textColor: gray },
@@ -174,11 +184,15 @@ export function generateIndiaDestinationsPDF() {
   });
 
   // ── Summary Page ──
+  const paintSummaryPage = () => {
+    doc.setFillColor(...darkSlate);
+    doc.rect(0, 0, pageWidth, 297, 'F');
+    doc.setFillColor(...teal);
+    doc.rect(0, 0, pageWidth, 3, 'F');
+  };
   doc.addPage();
-  doc.setFillColor(...darkSlate);
-  doc.rect(0, 0, pageWidth, 297, 'F');
-  doc.setFillColor(...teal);
-  doc.rect(0, 0, pageWidth, 3, 'F');
+  paintSummaryPage();
+  const summaryFirstPage = doc.internal.getCurrentPageInfo().pageNumber;
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
@@ -190,7 +204,7 @@ export function generateIndiaDestinationsPDF() {
     let places = 0;
     state.cities.forEach(c => places += c.places.length);
     return [
-      `${state.icon} ${state.state}`,
+      state.state,
       state.nickname,
       state.cities.length.toString(),
       places.toString(),
@@ -225,20 +239,28 @@ export function generateIndiaDestinationsPDF() {
       4: { cellWidth: 'auto', fontSize: 7 },
     },
     alternateRowStyles: {
-      fillColor: [20, 30, 50],
+      fillColor: PDF_RGB.forest,
+    },
+    willDrawPage: () => {
+      if (doc.internal.getCurrentPageInfo().pageNumber !== summaryFirstPage) paintSummaryPage();
     },
   });
 
   // Totals
-  const finalY = doc.lastAutoTable.finalY + 15;
+  let finalY = doc.lastAutoTable.finalY + 15;
+  if (finalY > 265) {
+    doc.addPage();
+    paintSummaryPage();
+    finalY = 30;
+  }
   doc.setFontSize(11);
   doc.setTextColor(...teal);
-  doc.text(`Total: ${stats.totalStates} States • ${stats.totalCities} Cities • ${stats.totalPlaces} Tourist Places`, pageWidth / 2, finalY, { align: 'center' });
+  doc.text(`Total: ${stats.totalStates} States & ${stats.totalUnionTerritories} Union Territories • ${stats.totalCities} Locations • ${stats.totalPlaces} Attractions`, pageWidth / 2, finalY, { align: 'center' });
 
   doc.setFontSize(9);
   doc.setTextColor(150, 150, 150);
-  doc.text('© Safar Hamara Travel Agency — Incredible India Travel Guide | safarhumara05@gmail.com | +91 96507 82439', pageWidth / 2, finalY + 12, { align: 'center' });
-  doc.text('www.safaryatri.com', pageWidth / 2, finalY + 20, { align: 'center' });
+  doc.text(`© ${BUSINESS.name} | ${BUSINESS.email} | ${BUSINESS.phoneDisplay}`, pageWidth / 2, finalY + 12, { align: 'center' });
+  doc.text(BUSINESS.website, pageWidth / 2, finalY + 20, { align: 'center' });
 
   // Bottom bar
   doc.setFillColor(...teal);

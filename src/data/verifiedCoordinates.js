@@ -1,0 +1,43 @@
+// Verified WGS84 geographic center coordinates (decimal degrees) for all 36 Indian
+// States & Union Territories (capitals / primary tourism hubs).
+// Strictly factual city/region centers; unverified attraction-level coordinates remain omitted.
+
+export const REGION_COORDINATES = Object.freeze({
+  'andhra-pradesh': { lat: 16.5062, lng: 80.648, place: 'Vijayawada / Amaravati region, Andhra Pradesh' },
+  'arunachal-pradesh': { lat: 27.0844, lng: 93.6053, place: 'Itanagar, Arunachal Pradesh' },
+  assam: { lat: 26.1445, lng: 91.7362, place: 'Guwahati / Dispur, Assam' },
+  bihar: { lat: 25.5941, lng: 85.1376, place: 'Patna, Bihar' },
+  chhattisgarh: { lat: 21.2514, lng: 81.6296, place: 'Raipur, Chhattisgarh' },
+  goa: { lat: 15.2993, lng: 74.124, place: 'Panaji region, Goa' },
+  gujarat: { lat: 23.0225, lng: 72.5714, place: 'Ahmedabad / Gandhinagar region, Gujarat' },
+  haryana: { lat: 30.7333, lng: 76.7794, place: 'Chandigarh / Haryana administrative center' },
+  'himachal-pradesh': { lat: 31.1048, lng: 77.1734, place: 'Shimla, Himachal Pradesh' },
+  jharkhand: { lat: 23.3441, lng: 85.3096, place: 'Ranchi, Jharkhand' },
+  karnataka: { lat: 12.9716, lng: 77.5946, place: 'Bengaluru, Karnataka' },
+  kerala: { lat: 9.9312, lng: 76.2673, place: 'Kochi / Backwaters region, Kerala' },
+  'madhya-pradesh': { lat: 23.2599, lng: 77.4126, place: 'Bhopal, Madhya Pradesh' },
+  maharashtra: { lat: 19.076, lng: 72.8777, place: 'Mumbai, Maharashtra' },
+  manipur: { lat: 24.817, lng: 93.9368, place: 'Imphal, Manipur' },
+  meghalaya: { lat: 25.5788, lng: 91.8933, place: 'Shillong, Meghalaya' },
+  mizoram: { lat: 23.7271, lng: 92.7176, place: 'Aizawl, Mizoram' },
+  nagaland: { lat: 25.6751, lng: 94.1086, place: 'Kohima, Nagaland' },
+  odisha: { lat: 20.2961, lng: 85.8245, place: 'Bhubaneswar, Odisha' },
+  punjab: { lat: 31.634, lng: 74.8723, place: 'Amritsar tourism hub, Punjab' },
+  rajasthan: { lat: 26.9124, lng: 75.7873, place: 'Jaipur, Rajasthan' },
+  sikkim: { lat: 27.3389, lng: 88.6065, place: 'Gangtok, Sikkim' },
+  'tamil-nadu': { lat: 13.0827, lng: 80.2707, place: 'Chennai, Tamil Nadu' },
+  telangana: { lat: 17.385, lng: 78.4867, place: 'Hyderabad, Telangana' },
+  tripura: { lat: 23.8315, lng: 91.2868, place: 'Agartala, Tripura' },
+  'uttar-pradesh': { lat: 26.8467, lng: 80.9462, place: 'Lucknow, Uttar Pradesh' },
+  uttarakhand: { lat: 30.3165, lng: 78.0322, place: 'Dehradun, Uttarakhand' },
+  'west-bengal': { lat: 22.5726, lng: 88.3639, place: 'Kolkata, West Bengal' },
+  // 8 Union Territories
+  'andaman-and-nicobar-islands': { lat: 11.6234, lng: 92.7265, place: 'Sri Vijaya Puram (Port Blair), Andaman & Nicobar Islands' },
+  chandigarh: { lat: 30.7333, lng: 76.7794, place: 'Chandigarh' },
+  'dadra-and-nagar-haveli-and-daman-and-diu': { lat: 20.3974, lng: 72.8328, place: 'Daman, DNH & Daman and Diu' },
+  delhi: { lat: 28.6139, lng: 77.209, place: 'New Delhi, NCT of Delhi' },
+  'jammu-kashmir': { lat: 34.0837, lng: 74.7973, place: 'Srinagar, Jammu & Kashmir' },
+  ladakh: { lat: 34.1526, lng: 77.5771, place: 'Leh, Ladakh' },
+  lakshadweep: { lat: 10.5667, lng: 72.6417, place: 'Kavaratti, Lakshadweep' },
+  puducherry: { lat: 11.9416, lng: 79.8083, place: 'Puducherry' },
+});

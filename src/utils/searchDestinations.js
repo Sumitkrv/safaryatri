@@ -1,6 +1,14 @@
-// ─────────────────────────────────────────────────────────────
-// Search utilities for India Destinations
-// ─────────────────────────────────────────────────────────────
+// Enhanced city search utilities with canonical IDs & administrative metadata.
+// Preserves all existing exports and URL contracts.
+
+import {
+  slugify,
+  makeStateId,
+  makeCityId,
+  STATE_ADMIN_META,
+  ADMIN_TYPES,
+} from '../domain/travelSchema.js';
+import { resolveCityImage } from '../data/imageManifest.js';
 
 /**
  * Normalise a query string: trim, lowercase, collapse spaces.
@@ -14,16 +22,34 @@ export function normaliseQuery(query) {
  * e.g. "Leh-Ladakh" → "leh-ladakh", "Andaman & Nicobar" → "andaman-nicobar"
  */
 export function toSlug(name) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+  return slugify(name);
+}
+
+function enrichCity(city, state) {
+  const stateSlug = toSlug(state.state);
+  const citySlug = toSlug(city.name);
+  const meta = STATE_ADMIN_META[state.state] || {};
+  return {
+    ...city,
+    id: makeCityId(citySlug),
+    slug: citySlug,
+    stateId: makeStateId(stateSlug),
+    stateSlug,
+    state: state.state,
+    stateAdministrativeType: meta.administrativeType || ADMIN_TYPES.STATE,
+    stateRegion: meta.region || 'Unclassified',
+    stateNickname: state.nickname,
+    stateIcon: state.icon,
+    stateGradient: state.gradient,
+    stateImage: resolveCityImage(citySlug, state.image),
+    stateDescription: state.description,
+  };
 }
 
 /**
  * Search all cities across all states.
  * Supports partial, case-insensitive matching.
- * Returns an array of enriched city objects (includes state info).
+ * Returns an array of enriched city objects (includes state info & canonical IDs).
  */
 export function searchCities(query, data) {
   const q = normaliseQuery(query);
@@ -32,16 +58,7 @@ export function searchCities(query, data) {
   return data.flatMap((state) =>
     state.cities
       .filter((city) => city.name.toLowerCase().includes(q))
-      .map((city) => ({
-        ...city,
-        slug: toSlug(city.name),
-        state: state.state,
-        stateNickname: state.nickname,
-        stateIcon: state.icon,
-        stateGradient: state.gradient,
-        stateImage: state.image,
-        stateDescription: state.description,
-      }))
+      .map((city) => enrichCity(city, state))
   );
 }
 
@@ -55,24 +72,18 @@ export function getCityBySlug(slug, data) {
     for (const city of state.cities) {
       if (toSlug(city.name) === s) {
         return {
-          ...city,
-          slug: toSlug(city.name),
-          state: state.state,
-          stateNickname: state.nickname,
-          stateIcon: state.icon,
-          stateGradient: state.gradient,
-          stateImage: state.image,
-          stateDescription: state.description,
+          ...enrichCity(city, state),
           // Other cities in the same state (nearby)
           nearbyCities: state.cities
             .filter((c) => toSlug(c.name) !== s)
             .slice(0, 5)
             .map((c) => ({
               ...c,
+              id: makeCityId(toSlug(c.name)),
               slug: toSlug(c.name),
               state: state.state,
               stateGradient: state.gradient,
-              stateImage: state.image,
+              stateImage: resolveCityImage(toSlug(c.name), state.image),
             })),
         };
       }
@@ -94,11 +105,13 @@ export function getAutocompleteSuggestions(query, data, limit = 6) {
     for (const city of state.cities) {
       const name = city.name.toLowerCase();
       if (name.includes(q)) {
+        const slug = toSlug(city.name);
         results.push({
+          id: makeCityId(slug),
           name: city.name,
           state: state.state,
           icon: state.icon,
-          slug: toSlug(city.name),
+          slug,
           isExact: name === q,
           isPrefix: name.startsWith(q),
         });
@@ -131,3 +144,15 @@ export const popularDestinations = [
   'Mussoorie',
   'Darjeeling',
 ];
+
+// Goa and Kerala are states, and Varanasi's city entry is "Varanasi (Banaras)".
+const POPULAR_PATHS = {
+  Goa: '/explore-india?state=Goa',
+  Kerala: '/explore-india?state=Kerala',
+  Varanasi: '/destination/varanasi-banaras',
+};
+
+export function popularHref(name, query = '') {
+  const path = POPULAR_PATHS[name] ?? `/destination/${toSlug(name)}`;
+  return path.includes('?') ? path : path + query;
+}

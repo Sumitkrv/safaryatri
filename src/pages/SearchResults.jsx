@@ -3,7 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, ArrowLeft, Compass, ArrowRight, X } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import indiaDestinations from '../data/indiaDestinations';
-import { searchCities, toSlug, popularDestinations } from '../utils/searchDestinations';
+import { searchCities, popularDestinations, popularHref } from '../utils/searchDestinations';
+import { buildSearchUrl, buildDestinationDetailUrl } from '../config/routes.js';
+import SafeImage from '../components/SafeImage';
+import { isValidISODate } from '../utils/validation.js';
 
 // ─── Animation ────────────────────────────────────────────────
 const fadeUp = (delay = 0) => ({
@@ -20,14 +23,10 @@ export default function SearchResults() {
   const date = searchParams.get('date') || '';
   const guests = searchParams.get('guests') || '2 Guests';
 
-  const [loading, setLoading] = useState(true);
   const [localQuery, setLocalQuery] = useState(queryParam);
 
-  // Simulate brief loading for polish
   useEffect(() => {
-    setLoading(true);
-    const t = setTimeout(() => setLoading(false), 400);
-    return () => clearTimeout(t);
+    setLocalQuery(queryParam);
   }, [queryParam]);
 
   const results = useMemo(
@@ -39,45 +38,46 @@ export default function SearchResults() {
     e.preventDefault();
     const q = localQuery.trim();
     if (!q) return;
-    navigate(`/search?destination=${encodeURIComponent(q)}&date=${encodeURIComponent(date)}&guests=${encodeURIComponent(guests)}`);
+    navigate(buildSearchUrl({ destination: q, date, guests }));
   };
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
+    <div style={{ background: '#F8F5EF', minHeight: '100vh', paddingTop: 'var(--nav-h)' }}>
 
       {/* ─── Top search bar ─────────────────────────────── */}
-      <div className="sticky top-0 z-20 shadow-sm" style={{ background: '#fff', borderBottom: '1px solid #E2E8F0' }}>
+      <div className="sticky z-20 shadow-sm" style={{ top: 'var(--nav-h)', background: '#FFFDFA', borderBottom: '1px solid #E4DFD5' }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-all shrink-0"
+            aria-label="Go back"
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-[#455A52] hover:text-[#123D36] hover:bg-[#E6EFE9] transition-all shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <form onSubmit={handleSearch} className="flex flex-1 items-center gap-2 px-4 py-2.5 rounded-xl"
-            style={{ background: '#F1F5F9', border: '1px solid #E2E8F0' }}>
-            <Search className="w-4 h-4 shrink-0" style={{ color: '#00CFC8' }} />
+          <form onSubmit={handleSearch} className="flex flex-1 min-w-0 items-center gap-2 px-4 py-2.5 rounded-xl"
+            style={{ background: '#F8F5EF', border: '1px solid #D9D5CC' }}>
+            <Search className="w-4 h-4 shrink-0" style={{ color: '#123D36' }} />
             <input
               id="search-results-input"
               type="text"
               value={localQuery}
               onChange={(e) => setLocalQuery(e.target.value)}
               placeholder="Search destination..."
-              className="flex-1 bg-transparent text-slate-800 text-sm font-medium focus:outline-none placeholder-slate-400"
+              aria-label="Search destination"
+              className="flex-1 min-w-0 bg-transparent text-slate-800 text-sm font-medium focus:outline-none placeholder-slate-400"
             />
             {localQuery && (
-              <button type="button" onClick={() => setLocalQuery('')}>
+              <button type="button" aria-label="Clear search text" onClick={() => setLocalQuery('')}>
                 <X className="w-4 h-4 text-slate-400 hover:text-slate-600" />
               </button>
             )}
           </form>
           <motion.button
             type="button"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             onClick={handleSearch}
-            className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white shrink-0"
-            style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}
+            className="min-h-[42px] px-3.5 sm:px-5 rounded-xl text-sm font-bold text-white shrink-0 bg-[#B64E32] hover:bg-[#9B3F26] cursor-pointer"
           >
             Search
           </motion.button>
@@ -85,43 +85,24 @@ export default function SearchResults() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-
-        {/* ─── Loading skeleton ─── */}
-        <AnimatePresence>
-          {loading && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-            >
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="rounded-2xl overflow-hidden animate-pulse" style={{ background: '#fff', border: '1px solid #E2E8F0' }}>
-                  <div className="h-40" style={{ background: '#E2E8F0' }} />
-                  <div className="p-5 space-y-3">
-                    <div className="h-4 rounded" style={{ background: '#E2E8F0', width: '60%' }} />
-                    <div className="h-3 rounded" style={{ background: '#E2E8F0', width: '40%' }} />
-                    <div className="h-8 rounded-xl" style={{ background: '#E2E8F0' }} />
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {!loading && (
-          <>
+        <>
             {/* ─── Results header ─── */}
             <motion.div {...fadeUp(0)} className="mb-8">
               {queryParam ? (
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-800">
+                  <h1 className="text-2xl font-bold text-[#172822]" style={{ fontFamily: 'var(--font-display)' }}>
                     {results.length > 0
                       ? `${results.length} result${results.length > 1 ? 's' : ''} for `
                       : 'No results for '}
-                    <span style={{ color: '#00CFC8' }}>"{queryParam}"</span>
+                    <span className="text-[#983E25]">"{queryParam}"</span>
                   </h1>
-                  {date && <p className="text-sm text-slate-500 mt-1">📅 {new Date(date).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })} · 👥 {guests}</p>}
+                  <Link
+                    to={`/destinations?q=${encodeURIComponent(queryParam)}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#123D36] underline underline-offset-4 hover:text-[#983E25] mt-2"
+                  >
+                    Filter &amp; explore matching destinations <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  {isValidISODate(date) && <p className="text-sm text-slate-500 mt-1">📅 {new Date(date).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })} · 👥 {guests}</p>}
                 </div>
               ) : (
                 <h1 className="text-2xl font-bold text-slate-800">Explore Destinations</h1>
@@ -142,7 +123,7 @@ export default function SearchResults() {
                     style={{ background: '#fff', border: '1px solid #E2E8F0', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}
                   >
                     <div className="relative h-44 overflow-hidden">
-                      <img src={city.stateImage} alt={city.name} className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                      <SafeImage src={city.stateImage} alt={city.name} className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
                       <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%)' }} />
                       <div className="absolute bottom-3 left-4">
                         <h3 className="text-white font-bold text-xl">{city.name}</h3>
@@ -153,8 +134,8 @@ export default function SearchResults() {
                       </div>
                       <div className="absolute top-3 right-3">
                         <span
-                          className="px-2.5 py-1 rounded-full text-xs font-semibold text-white"
-                          style={{ background: 'rgba(0,207,200,0.45)', border: '1px solid rgba(0,207,200,0.6)', backdropFilter: 'blur(8px)' }}
+                          className="px-2.5 py-1 rounded-full text-xs font-semibold text-[#F8F5EF]"
+                          style={{ background: 'rgba(18,61,54,0.82)', border: '1px solid rgba(231,190,123,0.45)', backdropFilter: 'blur(8px)' }}
                         >
                           {city.type}
                         </span>
@@ -166,13 +147,12 @@ export default function SearchResults() {
                         <span className="text-xs text-slate-400">{city.stateNickname}</span>
                       </div>
                       <Link
-                        to={`/destination/${city.slug}?date=${encodeURIComponent(date)}&guests=${encodeURIComponent(guests)}`}
+                        to={buildDestinationDetailUrl(city.slug, { date, guests })}
                       >
                         <motion.button
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.97 }}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white"
-                          style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}
+                          className="w-full min-h-[42px] flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold text-white bg-[#123D36] hover:bg-[#0B2722] cursor-pointer"
                         >
                           View Details <ArrowRight className="w-3.5 h-3.5" />
                         </motion.button>
@@ -186,9 +166,8 @@ export default function SearchResults() {
             {/* ─── No results ─── */}
             {results.length === 0 && queryParam && (
               <motion.div {...fadeUp(0.1)} className="text-center py-12 mb-12">
-                <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6"
-                  style={{ background: 'linear-gradient(135deg, #F0FDFA, #E0F2FE)' }}>
-                  <Compass className="w-10 h-10" style={{ color: '#00CFC8' }} />
+                <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 bg-[#E6EFE9] border border-[#C3D4C9]">
+                  <Compass className="w-10 h-10 text-[#123D36]" />
                 </div>
                 <h2 className="text-2xl font-bold text-slate-800 mb-2">No destination found</h2>
                 <p className="text-slate-500 mb-2">
@@ -207,7 +186,7 @@ export default function SearchResults() {
                 {popularDestinations.map((dest) => (
                   <Link
                     key={dest}
-                    to={`/destination/${toSlug(dest)}?date=${encodeURIComponent(date)}&guests=${encodeURIComponent(guests)}`}
+                    to={popularHref(dest, `?date=${encodeURIComponent(date)}&guests=${encodeURIComponent(guests)}`)}
                   >
                     <motion.div
                       whileHover={{ scale: 1.06, y: -2 }}
@@ -220,15 +199,14 @@ export default function SearchResults() {
                         boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
                       }}
                     >
-                      <MapPin className="w-3.5 h-3.5" style={{ color: '#00CFC8' }} />
+                      <MapPin className="w-3.5 h-3.5 text-[#B64E32]" />
                       {dest}
                     </motion.div>
                   </Link>
                 ))}
               </div>
             </motion.div>
-          </>
-        )}
+        </>
       </div>
     </div>
   );

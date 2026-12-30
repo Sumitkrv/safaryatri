@@ -139,26 +139,12 @@ export default function PartnerLogos() {
 
   return (
     <section
-      style={{
-        background: '#FFFFFF',
-        borderTop: '1px solid #E2E8F0',
-        borderBottom: '1px solid #E2E8F0',
-        padding: '36px 0',
-        overflow: 'hidden',
-      }}
+      className="bg-[#FFFDFA] border-t border-b border-[#E4DFD5] py-9 overflow-hidden"
     >
       {/* Label */}
       <p
-        style={{
-          textAlign: 'center',
-          fontSize: '11px',
-          fontWeight: 600,
-          letterSpacing: '0.18em',
-          textTransform: 'uppercase',
-          color: '#CBD5E1',
-          marginBottom: '28px',
-          fontFamily: 'Inter, sans-serif',
-        }}
+        className="text-center text-[11px] font-bold tracking-[0.18em] uppercase text-[#566A62] mb-7"
+        style={{ fontFamily: 'var(--font-sans)' }}
       >
         Trusted Partners
       </p>
@@ -168,28 +154,25 @@ export default function PartnerLogos() {
         <div
           style={{
             position: 'absolute', left: 0, top: 0, bottom: 0, width: '120px', zIndex: 2,
-            background: 'linear-gradient(to right, #ffffff, transparent)',
+            background: 'linear-gradient(to right, #FFFDFA, transparent)',
             pointerEvents: 'none',
           }}
         />
         <div
           style={{
             position: 'absolute', right: 0, top: 0, bottom: 0, width: '120px', zIndex: 2,
-            background: 'linear-gradient(to left, #ffffff, transparent)',
+            background: 'linear-gradient(to left, #FFFDFA, transparent)',
             pointerEvents: 'none',
           }}
         />
 
-        {/* Scrolling track */}
+        {/* Scrolling track (CSS animation honors prefers-reduced-motion) */}
         <div
           ref={trackRef}
+          className="marquee-track"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            width: 'max-content',
-            animation: `marqueeScroll 32s linear infinite`,
             animationPlayState: paused ? 'paused' : 'running',
           }}
         >
@@ -203,14 +186,6 @@ export default function PartnerLogos() {
           ))}
         </div>
       </div>
-
-      {/* Keyframe injection */}
-      <style>{`
-        @keyframes marqueeScroll {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
     </section>
   );
 }

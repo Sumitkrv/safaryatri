@@ -1,0 +1,28 @@
+# Phase 25 — 22. Go-Live Acceptance Checklist
+
+- [x] Public website loads correctly *(local build & preview verified)*
+- [x] Direct URLs and page refresh work *(`vercel.json` + Chrome reload verified)*
+- [x] Desktop navigation works *(1024px–1920px single-row verified)*
+- [x] Mobile navigation works *(`390px` `100dvh` drawer + `Escape` focus restore verified)*
+- [x] Destination search works
+- [x] Tour package filtering works
+- [x] Package links preserve context
+- [x] Custom itinerary builder works
+- [x] Inquiry forms validate correctly *(client + server)*
+- [ ] **BLOCKED (External):** Live production PostgreSQL inquiry persistence (`DATABASE_URL` + `pg` adapter pending)
+- [x] Genuine inquiry references generated *(`SH-YYYY-XXXXXXXX` verified in isolated repo)*
+- [x] Admin authentication & permissions verified in isolated tests *(live prod setup pending)*
+- [x] New leads, statuses, internal notes, exports verified in isolated tests
+- [x] WhatsApp links work (`+91 96507 82439` — owner confirmation pending)
+- [ ] **BLOCKED (External):** Live Resend email delivery (`RESEND_API_KEY` + verified domain pending)
+- [x] Newsletter persistence & signed unsubscribe verified in isolated tests
+- [ ] **BLOCKED (Owner Approval):** Business contact info, legal identity, address, hours confirmed
+- [ ] **BLOCKED (Owner/Legal):** All 6 legal policies approved & draft banners removed
+- [x] Images load correctly (`363` self-hosted AVIF/JPEG files)
+- [x] Responsive layouts verified across `6` Chromium viewports
+- [x] Key accessibility checks verified *(manual VoiceOver/axe audit pending)*
+- [x] `0` critical/high production dependency vulnerabilities & `0` exposed server secrets
+- [x] Production build succeeds *(see `23_FINAL_TEST_EVIDENCE.md`)*
+- [x] Sitemap (`30` URLs), `robots.txt`, canonical & JSON-LD verified
+- [x] Backup, rollback, deployment & operating cost guides completed
+- [ ] **BLOCKED (Owner):** Authorized Vercel production deployment

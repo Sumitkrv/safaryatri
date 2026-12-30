@@ -10,12 +10,19 @@ import {
 } from 'lucide-react';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import indiaDestinations from '../data/indiaDestinations';
-import { getCityBySlug, toSlug, popularDestinations } from '../utils/searchDestinations';
-
-// ─────────────────────────────────────────────────────────────
-// 🔑  Web3Forms Access Key — paste your key here
-// ─────────────────────────────────────────────────────────────
-const WEB3FORMS_ACCESS_KEY = 'c92fc004-6520-4c3f-81c6-86cf71ccdc87';
+import { getCityBySlug, popularDestinations, popularHref } from '../utils/searchDestinations';
+import SafeImage from '../components/SafeImage';
+import { Field, RadioGroup } from '../components/FormField';
+import { Toast, ErrorNotice } from '../components/FeedbackState.jsx';
+import { StyledInput, StyledSelect, StyledTextarea, FormSection } from '../components/trip/TripFormControls.jsx';
+import TripSummaryCard from '../components/trip/TripSummaryCard.jsx';
+import { getAttractionTypeColor, getAttractionTypeIcon } from '../components/trip/attractionTypes.js';
+import useTripSelection from '../hooks/useTripSelection.js';
+import useAsyncStatus from '../hooks/useAsyncStatus.js';
+import { validateTripInquiry, todayISO } from '../utils/validation.js';
+import { buildAttractionSubmissionFields, ATTRACTION_INQUIRY_LABELS } from '../domain/inquiryContract.js';
+import { submitInquiry, getInquiryErrorMessage } from '../services/inquiryService.js';
+import { ROUTES, buildDestinationDetailUrl } from '../config/routes.js';
 
 // ─── Animation helpers ────────────────────────────────────────
 const fadeUp = (delay = 0) => ({
@@ -23,211 +30,6 @@ const fadeUp = (delay = 0) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
 });
-
-// ─── Type color mapping ───────────────────────────────────────
-const typeColors = {
-  Temple: { bg: '#FEF3C7', text: '#92400E', border: '#FDE68A' },
-  Heritage: { bg: '#FCE7F3', text: '#9D174D', border: '#FBCFE8' },
-  Nature: { bg: '#D1FAE5', text: '#065F46', border: '#A7F3D0' },
-  Adventure: { bg: '#FEE2E2', text: '#991B1B', border: '#FECACA' },
-  Lake: { bg: '#DBEAFE', text: '#1E40AF', border: '#BFDBFE' },
-  Fort: { bg: '#E0E7FF', text: '#3730A3', border: '#C7D2FE' },
-  Wildlife: { bg: '#D1FAE5', text: '#065F46', border: '#A7F3D0' },
-  Monastery: { bg: '#EDE9FE', text: '#5B21B6', border: '#DDD6FE' },
-  Ghat: { bg: '#FEF3C7', text: '#92400E', border: '#FDE68A' },
-  Mountain: { bg: '#CFFAFE', text: '#155E75', border: '#A5F3FC' },
-  Landmark: { bg: '#F3E8FF', text: '#6B21A8', border: '#E9D5FF' },
-  Ashram: { bg: '#FEF3C7', text: '#92400E', border: '#FDE68A' },
-  Beach: { bg: '#CCFBF1', text: '#115E59', border: '#99F6E4' },
-  Palace: { bg: '#FEF9C3', text: '#713F12', border: '#FEF08A' },
-  Market: { bg: '#FEE2E2', text: '#991B1B', border: '#FECACA' },
-  Shopping: { bg: '#E0E7FF', text: '#3730A3', border: '#C7D2FE' },
-  Waterfall: { bg: '#DBEAFE', text: '#1E40AF', border: '#BFDBFE' },
-  Village: { bg: '#D1FAE5', text: '#065F46', border: '#A7F3D0' },
-  Viewpoint: { bg: '#CFFAFE', text: '#155E75', border: '#A5F3FC' },
-  default: { bg: '#F1F5F9', text: '#475569', border: '#E2E8F0' },
-};
-
-const getTypeColor = (type) => {
-  const base = (type || '').split('/')[0];
-  return typeColors[base] || typeColors['default'];
-};
-
-const typeEmojis = {
-  Temple: '🛕', Heritage: '🏛️', Nature: '🌿', Adventure: '🎯',
-  Lake: '💧', Fort: '🏰', Wildlife: '🐅', Monastery: '☸️',
-  Ghat: '🔱', Mountain: '⛰️', Landmark: '📍', Ashram: '🙏',
-  Beach: '🏖️', Palace: '👑', Market: '🛒', Shopping: '🛍️',
-  Waterfall: '💦', Village: '🏘️', 'Temple/Ghat': '🛕', Viewpoint: '🌄',
-};
-
-// ─── Toast notification ───────────────────────────────────────
-function Toast({ message, type, onClose }) {
-  useEffect(() => {
-    const t = setTimeout(onClose, 4500);
-    return () => clearTimeout(t);
-  }, [onClose]);
-
-  const colors = {
-    success: { bg: '#059669', icon: <CheckCheck className="w-5 h-5" /> },
-    error: { bg: '#DC2626', icon: <AlertCircle className="w-5 h-5" /> },
-    info: { bg: '#0EA5E9', icon: <Info className="w-5 h-5" /> },
-  };
-  const c = colors[type] || colors.info;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -20, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -20, scale: 0.95 }}
-      transition={{ duration: 0.3 }}
-      className="fixed top-24 right-6 z-[100] flex items-start gap-3 px-5 py-4 rounded-2xl shadow-2xl max-w-sm"
-      style={{ background: c.bg, color: '#fff' }}
-    >
-      <span className="shrink-0 mt-0.5">{c.icon}</span>
-      <p className="text-sm font-medium leading-relaxed flex-1">{message}</p>
-      <button onClick={onClose} className="shrink-0 opacity-70 hover:opacity-100 transition-opacity ml-1">
-        <X className="w-4 h-4" />
-      </button>
-    </motion.div>
-  );
-}
-
-// ─── Form Section Heading ──────────────────────────────────────
-function FormSection({ icon, title, subtitle, children }) {
-  return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #E2E8F0', background: '#fff' }}>
-      <div className="px-6 py-5 flex items-center gap-3" style={{ borderBottom: '1px solid #F1F5F9', background: 'linear-gradient(135deg, #F8FAFC, #F0FDFA)' }}>
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}>
-          <span className="text-white">{icon}</span>
-        </div>
-        <div>
-          <h3 className="font-bold text-slate-800">{title}</h3>
-          {subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
-        </div>
-      </div>
-      <div className="p-6">{children}</div>
-    </div>
-  );
-}
-
-// ─── Field component ──────────────────────────────────────────
-function Field({ label, required, error, children }) {
-  return (
-    <div>
-      <label className="block text-sm font-semibold text-slate-700 mb-1.5">
-        {label}{required && <span className="text-rose-500 ml-0.5">*</span>}
-      </label>
-      {children}
-      {error && (
-        <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
-          className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-          <AlertCircle className="w-3 h-3 shrink-0" /> {error}
-        </motion.p>
-      )}
-    </div>
-  );
-}
-
-const inputBase = {
-  width: '100%',
-  padding: '10px 14px',
-  borderRadius: '10px',
-  border: '1.5px solid #E2E8F0',
-  fontSize: '14px',
-  color: '#1E293B',
-  background: '#F8FAFC',
-  outline: 'none',
-  transition: 'border-color 0.2s, box-shadow 0.2s',
-  fontFamily: 'inherit',
-};
-
-const inputError = { borderColor: '#F87171', background: '#FFF5F5' };
-const inputFocus = { borderColor: '#00CFC8', boxShadow: '0 0 0 3px rgba(0,207,200,0.12)' };
-
-function StyledInput({ error, ...props }) {
-  const [focused, setFocused] = useState(false);
-  return (
-    <input
-      {...props}
-      style={{ ...inputBase, ...(error ? inputError : {}), ...(focused ? inputFocus : {}) }}
-      onFocus={e => { setFocused(true); props.onFocus?.(e); }}
-      onBlur={e => { setFocused(false); props.onBlur?.(e); }}
-    />
-  );
-}
-
-function StyledSelect({ error, children, ...props }) {
-  const [focused, setFocused] = useState(false);
-  return (
-    <select
-      {...props}
-      style={{
-        ...inputBase,
-        ...(error ? inputError : {}),
-        ...(focused ? inputFocus : {}),
-        appearance: 'none',
-        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'right 12px center',
-        paddingRight: '36px',
-        cursor: 'pointer',
-      }}
-      onFocus={e => { setFocused(true); props.onFocus?.(e); }}
-      onBlur={e => { setFocused(false); props.onBlur?.(e); }}
-    >
-      {children}
-    </select>
-  );
-}
-
-function StyledTextarea({ error, ...props }) {
-  const [focused, setFocused] = useState(false);
-  return (
-    <textarea
-      {...props}
-      style={{
-        ...inputBase,
-        ...(error ? inputError : {}),
-        ...(focused ? inputFocus : {}),
-        resize: 'vertical',
-        minHeight: '100px',
-      }}
-      onFocus={e => { setFocused(true); props.onFocus?.(e); }}
-      onBlur={e => { setFocused(false); props.onBlur?.(e); }}
-    />
-  );
-}
-
-// ─── Radio Group ──────────────────────────────────────────────
-function RadioGroup({ name, options, value, onChange }) {
-  return (
-    <div className="flex flex-wrap gap-3">
-      {options.map(opt => (
-        <label key={opt} className="flex items-center gap-2 cursor-pointer group">
-          <div
-            className="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all"
-            style={{
-              borderColor: value === opt ? '#00CFC8' : '#CBD5E1',
-              background: value === opt ? '#00CFC8' : '#fff',
-            }}
-            onClick={() => onChange(opt)}
-          >
-            {value === opt && <div className="w-2 h-2 rounded-full bg-white" />}
-          </div>
-          <span
-            className="text-sm font-medium transition-colors"
-            style={{ color: value === opt ? '#00CFC8' : '#475569' }}
-            onClick={() => onChange(opt)}
-          >
-            {opt}
-          </span>
-        </label>
-      ))}
-    </div>
-  );
-}
 
 // ─── Main Component ────────────────────────────────────────────
 export default function DestinationPage() {
@@ -247,8 +49,20 @@ export default function DestinationPage() {
   // ── Place filter ───────────────────────────────────────────
   const [placeFilter, setPlaceFilter] = useState('All');
 
-  // ── Selected places ───────────────────────────────────────
-  const [selectedPlaces, setSelectedPlaces] = useState([]);
+  // ── Selected places (strictly scoped to this city — no cross-city leak) ──
+  const { selectedPlaces, togglePlace, removePlace, clearSelection, isSelected } = useTripSelection({
+    persist: false,
+    scopeCityId: city?.id || slug,
+  });
+
+  // ── Dynamic page title ─────────────────────────────────────
+  useEffect(() => {
+    const previous = document.title;
+    document.title = city
+      ? `${city.name}, ${city.state} | Safar Hamara`
+      : 'Destination Not Found | Safar Hamara';
+    return () => { document.title = previous; };
+  }, [city]);
 
   // ── Share ─────────────────────────────────────────────────
   const [shareMsg, setShareMsg] = useState('');
@@ -256,6 +70,7 @@ export default function DestinationPage() {
   // ── Trip requirements ──────────────────────────────────────
   const [tripForm, setTripForm] = useState({
     days: '',
+    travelDate: '',
     travelers: '',
     vehicle: '',
     hotelRequired: 'Yes',
@@ -277,7 +92,7 @@ export default function DestinationPage() {
   const [errors, setErrors] = useState({});
 
   // ── Submission state ───────────────────────────────────────
-  const [submitState, setSubmitState] = useState('idle'); // idle | loading | success | error
+  const submission = useAsyncStatus('idle');
   const [toast, setToast] = useState(null);
 
   // ── Mobile summary open ────────────────────────────────────
@@ -286,6 +101,7 @@ export default function DestinationPage() {
   if (!city) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4" style={{ background: '#F8FAFC' }}>
+        <meta name="robots" content="noindex" />
         <motion.div {...fadeUp(0)} className="text-center max-w-md">
           <div className="text-7xl mb-6">🔍</div>
           <h1 className="text-3xl font-bold text-slate-800 mb-3">Destination Not Found</h1>
@@ -294,20 +110,20 @@ export default function DestinationPage() {
           </p>
           <div className="flex flex-wrap gap-2 justify-center mb-8">
             {popularDestinations.slice(0, 6).map((d) => (
-              <Link key={d} to={`/destination/${toSlug(d)}`}>
+              <Link key={d} to={popularHref(d)}>
                 <motion.span
                   whileHover={{ scale: 1.06 }}
                   className="px-4 py-2 rounded-full text-sm font-medium cursor-pointer"
-                  style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)', color: '#fff' }}
+                  style={{ background: '#123D36', color: '#fff' }}
                 >
                   {d}
                 </motion.span>
               </Link>
             ))}
           </div>
-          <Link to="/">
+          <Link to={ROUTES.HOME}>
             <button className="flex items-center gap-2 mx-auto px-6 py-3 rounded-xl font-semibold text-white"
-              style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}>
+              style={{ background: '#123D36' }}>
               <ArrowLeft className="w-4 h-4" /> Back to Home
             </button>
           </Link>
@@ -322,19 +138,6 @@ export default function DestinationPage() {
     ? city.places
     : city.places.filter((p) => (p.type || '').includes(placeFilter));
 
-  // ── Place selection helpers ────────────────────────────────
-  const togglePlace = (placeName) => {
-    setSelectedPlaces(prev =>
-      prev.includes(placeName)
-        ? prev.filter(p => p !== placeName)
-        : [...prev, placeName]
-    );
-  };
-
-  const removePlace = (placeName) => {
-    setSelectedPlaces(prev => prev.filter(p => p !== placeName));
-  };
-
   // ── Share handler ──────────────────────────────────────────
   const handleShare = () => {
     navigator.clipboard?.writeText(window.location.href).then(() => {
@@ -343,30 +146,14 @@ export default function DestinationPage() {
     });
   };
 
-  // ── Validation ─────────────────────────────────────────────
-  const validate = () => {
-    const errs = {};
-    if (!tripForm.days) errs.days = 'Please select number of days';
-    if (!tripForm.travelers) errs.travelers = 'Please select number of travelers';
-    if (!tripForm.vehicle) errs.vehicle = 'Please select vehicle preference';
-    if (!tripForm.pickupLocation.trim()) errs.pickupLocation = 'Pickup location is required';
-    if (!customerForm.name.trim()) errs.name = 'Full name is required';
-    if (!customerForm.phone.trim()) errs.phone = 'Phone number is required';
-    else if (!/^\d{10}$/.test(customerForm.phone.replace(/\s/g, ''))) errs.phone = 'Enter a valid 10-digit phone number';
-    if (!customerForm.email.trim()) errs.email = 'Email address is required';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerForm.email)) errs.email = 'Enter a valid email address';
-    if (!customerForm.city.trim()) errs.city = 'Your city is required';
-    return errs;
-  };
-
   // ── Submission ─────────────────────────────────────────────
-  const handleSubmit = async () => {
-    const errs = validate();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const errs = validateTripInquiry(tripForm, customerForm);
     setErrors(errs);
     if (Object.keys(errs).length > 0) {
       setToast({ message: 'Please fix the highlighted fields before submitting.', type: 'error' });
-      // Scroll to first error
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => formRef.current?.querySelector('[aria-invalid="true"]')?.focus(), 0);
       return;
     }
 
@@ -375,56 +162,20 @@ export default function DestinationPage() {
       return;
     }
 
-    setSubmitState('loading');
-
-    const now = new Date();
-    const submittedAt = now.toLocaleString('en-IN', {
-      weekday: 'long', year: 'numeric', month: 'long',
-      day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true,
+    const payload = buildAttractionSubmissionFields({
+      inquiryTypeLabel: ATTRACTION_INQUIRY_LABELS.SINGLE_CITY,
+      selectedPlaces,
+      tripForm,
+      customerForm,
+      singleCity: city,
     });
 
-    const payload = {
-      access_key: WEB3FORMS_ACCESS_KEY,
-      subject: `New Trip Inquiry — ${city.name} (${city.state})`,
-      from_name: customerForm.name,
-      name: customerForm.name,
-      email: customerForm.email,
-      // Human-readable email body
-      'Customer Name': customerForm.name,
-      'Phone Number': customerForm.phone,
-      'WhatsApp Number': customerForm.whatsapp || 'Not provided',
-      'Email Address': customerForm.email,
-      'Customer City': customerForm.city,
-      'Destination': city.name,
-      'State': city.state,
-      'Selected Attractions': selectedPlaces.join(', '),
-      'Number of Days': tripForm.days,
-      'Number of Travelers': tripForm.travelers,
-      'Vehicle Required': tripForm.vehicle,
-      'Hotel Required': tripForm.hotelRequired,
-      'Guide Required': tripForm.guideRequired,
-      'Pickup Location': tripForm.pickupLocation,
-      'Special Requirements': tripForm.specialRequirements || 'None',
-      'Submitted At': submittedAt,
-    };
-
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setSubmitState('success');
-      } else {
-        throw new Error(data.message || 'Submission failed');
-      }
-    } catch (err) {
-      console.error('Web3Forms error:', err);
-      setSubmitState('error');
-      setToast({ message: 'Something went wrong. Please try again.', type: 'error' });
-    }
+    await submission.run(() => submitInquiry(payload), {
+      onError: (err) => {
+        console.error('Error submitting destination inquiry:', err.code);
+        setToast({ message: 'Your inquiry was not sent. Please try again.', type: 'error' });
+      },
+    });
   };
 
   const tabs = [
@@ -435,7 +186,7 @@ export default function DestinationPage() {
   // ══════════════════════════════════════════════════════════════
   // SUCCESS STATE
   // ══════════════════════════════════════════════════════════════
-  if (submitState === 'success') {
+  if (submission.isSuccess) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4" style={{ background: '#F8FAFC' }}>
         <motion.div
@@ -450,7 +201,7 @@ export default function DestinationPage() {
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200, damping: 14 }}
             className="w-28 h-28 rounded-full flex items-center justify-center mx-auto mb-8"
-            style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)', boxShadow: '0 20px 60px rgba(0,207,200,0.4)' }}
+            style={{ background: '#123D36', boxShadow: '0 20px 60px rgba(11,39,34,0.35)' }}
           >
             <CheckCheck className="w-14 h-14 text-white" />
           </motion.div>
@@ -465,32 +216,32 @@ export default function DestinationPage() {
           </p>
 
           {/* Selected places recap */}
-          <div className="rounded-2xl p-5 mb-8 text-left" style={{ background: '#F0FDFA', border: '1px solid #99F6E4' }}>
-            <p className="text-sm font-semibold text-teal-700 mb-3 flex items-center gap-2">
+          <div className="rounded-2xl p-5 mb-8 text-left" style={{ background: '#E6EFE9', border: '1px solid #C3D4C9' }}>
+            <p className="text-sm font-semibold text-[#123D36] mb-3 flex items-center gap-2">
               <MapPin className="w-4 h-4" /> Your selected attractions ({selectedPlaces.length})
             </p>
             <div className="flex flex-wrap gap-2">
               {selectedPlaces.map(p => (
-                <span key={p} className="px-3 py-1 rounded-full text-xs font-medium"
-                  style={{ background: '#CCFBF1', color: '#0F766E' }}>
-                  ✓ {p}
+                <span key={p.id} className="px-3 py-1 rounded-full text-xs font-medium"
+                  style={{ background: '#D6E4DB', color: '#123D36' }}>
+                  ✓ {p.name}
                 </span>
               ))}
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/">
+            <Link to={ROUTES.HOME}>
               <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
                 className="px-7 py-3 rounded-full font-semibold text-white"
-                style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}
+                style={{ background: '#123D36' }}
               >
                 Back to Home
               </motion.button>
             </Link>
-            <Link to="/destinations">
+            <Link to={ROUTES.DESTINATIONS}>
               <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
@@ -529,15 +280,17 @@ export default function DestinationPage() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 z-10"
             style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.30) 55%, rgba(0,0,0,0.15) 100%)' }} />
-          <img
+          <SafeImage
             src={city.stateImage}
             alt={city.name}
+            loading="eager"
+            sizes="100vw"
             className="w-full h-full object-cover"
           />
         </div>
 
         {/* Back button */}
-        <div className="absolute top-6 left-6 z-20">
+        <div className="absolute left-6 z-20" style={{ top: 'calc(var(--nav-h) + 12px)' }}>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -550,7 +303,7 @@ export default function DestinationPage() {
         </div>
 
         {/* Share button */}
-        <div className="absolute top-6 right-6 z-20">
+        <div className="absolute right-6 z-20" style={{ top: 'calc(var(--nav-h) + 12px)' }}>
           <motion.button
             whileHover={{ scale: 1.05 }}
             onClick={handleShare}
@@ -571,7 +324,7 @@ export default function DestinationPage() {
               <span className="text-white/40">•</span>
               <span
                 className="px-3 py-0.5 rounded-full text-xs font-semibold text-white"
-                style={{ background: 'rgba(0,207,200,0.35)', border: '1px solid rgba(0,207,200,0.5)' }}
+                style={{ background: 'rgba(18,61,54,0.82)', border: '1px solid rgba(231,190,123,0.55)' }}
               >
                 {city.type}
               </span>
@@ -586,7 +339,7 @@ export default function DestinationPage() {
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium text-white"
                 style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)', backdropFilter: 'blur(8px)' }}>
-                <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+                <MapPin className="w-3.5 h-3.5 text-[#E7BE7B]" />
                 {city.places.length} Attractions
               </div>
               {selectedPlaces.length > 0 && (
@@ -594,7 +347,7 @@ export default function DestinationPage() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium"
-                  style={{ background: 'rgba(0,207,200,0.3)', border: '1px solid rgba(0,207,200,0.5)', color: '#fff', backdropFilter: 'blur(8px)' }}
+                  style={{ background: 'rgba(18,61,54,0.82)', border: '1px solid rgba(231,190,123,0.55)', color: '#F8F5EF', backdropFilter: 'blur(8px)' }}
                 >
                   <Check className="w-3.5 h-3.5" />
                   {selectedPlaces.length} Selected
@@ -606,7 +359,7 @@ export default function DestinationPage() {
       </section>
 
       {/* ─── Sticky Tab Bar ─────────────────────────────── */}
-      <div className="sticky top-0 z-30 shadow-md" style={{ background: '#fff', borderBottom: '1px solid #E2E8F0' }}>
+      <div className="sticky z-30 shadow-md" style={{ top: 'var(--nav-h)', background: '#FFFDFA', borderBottom: '1px solid #E4DFD5' }}>
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
           <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => (
@@ -615,7 +368,7 @@ export default function DestinationPage() {
                 id={`tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
                 className="flex items-center gap-1.5 px-5 py-4 text-sm font-semibold whitespace-nowrap transition-all relative shrink-0"
-                style={{ color: activeTab === tab.id ? '#00CFC8' : '#64748B' }}
+                style={{ color: activeTab === tab.id ? '#123D36' : '#566A62' }}
               >
                 {tab.icon}
                 {tab.label}
@@ -623,7 +376,7 @@ export default function DestinationPage() {
                   <motion.div
                     layoutId="tab-indicator"
                     className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t"
-                    style={{ background: '#00CFC8' }}
+                    style={{ background: '#123D36' }}
                   />
                 )}
               </button>
@@ -633,11 +386,11 @@ export default function DestinationPage() {
           {selectedPlaces.length > 0 && (
             <button
               className="flex lg:hidden items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold text-white shrink-0"
-              style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}
+              style={{ background: '#123D36' }}
               onClick={() => setMobileSummaryOpen(true)}
             >
               <ListChecks className="w-3.5 h-3.5" />
-              {selectedPlaces.length} Places
+              {selectedPlaces.length} Place{selectedPlaces.length === 1 ? '' : 's'}
             </button>
           )}
         </div>
@@ -674,7 +427,7 @@ export default function DestinationPage() {
                     </div>
                     {selectedPlaces.length > 0 && (
                       <button
-                        onClick={() => setSelectedPlaces([])}
+                        onClick={clearSelection}
                         className="flex items-center gap-1.5 text-xs font-medium text-rose-500 hover:text-rose-600 transition-colors shrink-0"
                       >
                         <X className="w-3.5 h-3.5" /> Clear all
@@ -694,11 +447,11 @@ export default function DestinationPage() {
                         className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
                         style={
                           placeFilter === t
-                            ? { background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)', color: '#fff', boxShadow: '0 4px 12px rgba(0,207,200,0.35)' }
+                            ? { background: '#123D36', color: '#fff', boxShadow: '0 4px 12px rgba(18,61,54,0.28)' }
                             : { background: '#F1F5F9', color: '#64748B' }
                         }
                       >
-                        {t === 'All' ? '🗺️ All' : `${typeEmojis[t] || '📍'} ${t}`}
+                        {t === 'All' ? '🗺️ All' : `${getAttractionTypeIcon(t)} ${t}`}
                       </motion.button>
                     ))}
                   </div>
@@ -706,42 +459,42 @@ export default function DestinationPage() {
                   {/* Attraction cards grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {filteredPlaces.map((place, i) => {
-                      const col = getTypeColor(place.type);
-                      const emoji = typeEmojis[(place.type || '').split('/')[0]] || '📍';
-                      const isSelected = selectedPlaces.includes(place.name);
+                      const col = getAttractionTypeColor(place.type);
+                      const emoji = getAttractionTypeIcon(place.type);
+                      const selected = isSelected(place.name, city.name, city.state);
                       return (
                         <motion.div
                           key={place.name}
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.04, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                          onClick={() => togglePlace(place.name)}
+                          onClick={() => togglePlace(place, city.name, city.state)}
                           className="rounded-2xl p-4 flex flex-col gap-3 cursor-pointer relative overflow-hidden transition-all"
                           style={{
-                            background: isSelected ? 'linear-gradient(135deg, #F0FDFA, #E0F2FE)' : '#fff',
-                            border: isSelected ? '2px solid #00CFC8' : '1.5px solid #E2E8F0',
-                            boxShadow: isSelected
-                              ? '0 8px 32px rgba(0,207,200,0.18)'
+                            background: selected ? 'linear-gradient(135deg, #F8F5EF, #E6EFE9)' : '#FFFDFA',
+                            border: selected ? '2px solid #123D36' : '1.5px solid #D9D5CC',
+                            boxShadow: selected
+                              ? '0 8px 28px rgba(18,61,54,0.14)'
                               : '0 2px 8px rgba(0,0,0,0.04)',
                           }}
                           whileHover={{
                             y: -3,
-                            boxShadow: isSelected
-                              ? '0 12px 40px rgba(0,207,200,0.25)'
+                            boxShadow: selected
+                              ? '0 12px 36px rgba(18,61,54,0.20)'
                               : '0 8px 28px rgba(0,0,0,0.10)',
                           }}
                           whileTap={{ scale: 0.98 }}
                         >
                           {/* Selection checkmark */}
                           <AnimatePresence>
-                            {isSelected && (
+                            {selected && (
                               <motion.div
                                 initial={{ scale: 0, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
                                 exit={{ scale: 0, opacity: 0 }}
                                 transition={{ type: 'spring', stiffness: 300, damping: 18 }}
                                 className="absolute top-3 right-3 w-6 h-6 rounded-full flex items-center justify-center"
-                                style={{ background: '#00CFC8' }}
+                                style={{ background: '#123D36' }}
                               >
                                 <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
                               </motion.div>
@@ -753,7 +506,7 @@ export default function DestinationPage() {
                             <div className="min-w-0 flex-1">
                               <h3
                                 className="font-bold leading-snug pr-6 transition-colors"
-                                style={{ color: isSelected ? '#0F766E' : '#1E293B' }}
+                                style={{ color: selected ? '#123D36' : '#1E293B' }}
                               >
                                 {place.name}
                               </h3>
@@ -771,12 +524,12 @@ export default function DestinationPage() {
                           <div
                             className="flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-xs font-semibold transition-all"
                             style={{
-                              background: isSelected ? 'rgba(0,207,200,0.12)' : '#F8FAFC',
-                              color: isSelected ? '#0F766E' : '#64748B',
-                              border: isSelected ? '1px solid rgba(0,207,200,0.3)' : '1px solid #E2E8F0',
+                              background: selected ? '#E6EFE9' : '#F8F5EF',
+                              color: selected ? '#123D36' : '#455A52',
+                              border: selected ? '1px solid #123D36' : '1px solid #D9D5CC',
                             }}
                           >
-                            {isSelected ? (
+                            {selected ? (
                               <><Check className="w-3 h-3" /> Added to Trip</>
                             ) : (
                               <><Plus className="w-3 h-3" /> Add to Trip</>
@@ -792,7 +545,7 @@ export default function DestinationPage() {
                 <div className="hidden lg:block w-80 shrink-0">
                   <div className="sticky top-24">
                     <TripSummaryCard
-                      city={city}
+                      subtitle={`${city.name}, ${city.state}`}
                       selectedPlaces={selectedPlaces}
                       removePlace={removePlace}
                       onScrollToForm={() => formRef.current?.scrollIntoView({ behavior: 'smooth' })}
@@ -804,13 +557,13 @@ export default function DestinationPage() {
             </div>
 
             {/* ─── Trip Requirements + Customer Details ──── */}
-            <div ref={formRef} className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
 
               {/* Section divider */}
               <div className="flex items-center gap-4 mb-8">
                 <div className="flex-1 h-px" style={{ background: '#E2E8F0' }} />
                 <div className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold"
-                  style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)', color: '#fff' }}>
+                  style={{ background: '#123D36', color: '#fff' }}>
                   <FileText className="w-4 h-4" /> Trip Details
                 </div>
                 <div className="flex-1 h-px" style={{ background: '#E2E8F0' }} />
@@ -883,6 +636,16 @@ export default function DestinationPage() {
                       />
                     </Field>
 
+                    <Field label="Travel Date (Optional)" error={errors.travelDate}>
+                      <StyledInput
+                        type="date"
+                        min={todayISO()}
+                        value={tripForm.travelDate}
+                        onChange={e => { setTripForm(p => ({ ...p, travelDate: e.target.value })); setErrors(p => ({ ...p, travelDate: '' })); }}
+                        error={errors.travelDate}
+                      />
+                    </Field>
+
                     <Field label="Pickup Location" required error={errors.pickupLocation}>
                       <StyledInput
                         type="text"
@@ -929,17 +692,19 @@ export default function DestinationPage() {
                         value={customerForm.phone}
                         onChange={e => { setCustomerForm(p => ({ ...p, phone: e.target.value })); setErrors(p => ({ ...p, phone: '' })); }}
                         error={errors.phone}
-                        maxLength={10}
+                        maxLength={20}
+                        autoComplete="tel"
                       />
                     </Field>
 
-                    <Field label="WhatsApp Number (Optional)">
+                    <Field label="WhatsApp Number (Optional)" error={errors.whatsapp}>
                       <StyledInput
                         type="tel"
                         placeholder="If different from phone number"
                         value={customerForm.whatsapp}
-                        onChange={e => setCustomerForm(p => ({ ...p, whatsapp: e.target.value }))}
-                        maxLength={10}
+                        onChange={e => { setCustomerForm(p => ({ ...p, whatsapp: e.target.value })); setErrors(p => ({ ...p, whatsapp: '' })); }}
+                        error={errors.whatsapp}
+                        maxLength={20}
                       />
                     </Field>
 
@@ -964,10 +729,10 @@ export default function DestinationPage() {
                     </Field>
 
                     {/* Privacy note */}
-                    <div className="rounded-xl px-4 py-3 flex items-start gap-2.5" style={{ background: '#F0FDFA', border: '1px solid #99F6E4' }}>
-                      <Info className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#0F766E' }} />
-                      <p className="text-xs text-teal-700 leading-relaxed">
-                        Your details are only used to contact you about this trip inquiry. We never share your information with third parties.
+                    <div className="rounded-xl px-4 py-3 flex items-start gap-2.5" style={{ background: '#E6EFE9', border: '1px solid #C3D4C9' }}>
+                      <Info className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#123D36' }} />
+                      <p className="text-xs text-[#123D36] leading-relaxed">
+                        Your inquiry is sent to our team through Web3Forms, a form delivery service, so that we can contact you about this trip.
                       </p>
                     </div>
 
@@ -995,24 +760,24 @@ export default function DestinationPage() {
                 )}
 
                 {selectedPlaces.length > 0 && (
-                  <div className="rounded-2xl p-5 mb-6" style={{ background: '#F0FDFA', border: '1px solid #99F6E4' }}>
-                    <p className="text-sm font-semibold text-teal-700 mb-3 flex items-center gap-2">
+                  <div className="rounded-2xl p-5 mb-6" style={{ background: '#E6EFE9', border: '1px solid #C3D4C9' }}>
+                    <p className="text-sm font-semibold text-[#123D36] mb-3 flex items-center gap-2">
                       <ListChecks className="w-4 h-4" />
                       {selectedPlaces.length} attraction{selectedPlaces.length > 1 ? 's' : ''} in your trip inquiry
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {selectedPlaces.map(p => (
                         <motion.span
-                          key={p}
+                          key={p.id}
                           layout
                           initial={{ opacity: 0, scale: 0.85 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.85 }}
                           className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
-                          style={{ background: '#CCFBF1', color: '#0F766E' }}
+                          style={{ background: '#D6E4DB', color: '#123D36' }}
                         >
-                          <Check className="w-3 h-3" /> {p}
-                          <button onClick={() => removePlace(p)} className="ml-0.5 hover:text-teal-800">
+                          <Check className="w-3 h-3" /> {p.name}
+                          <button type="button" onClick={() => removePlace(p)} aria-label={`Remove ${p.name}`} className="ml-0.5 hover:text-[#0B2722]">
                             <X className="w-3 h-3" />
                           </button>
                         </motion.span>
@@ -1021,23 +786,27 @@ export default function DestinationPage() {
                   </div>
                 )}
 
+                {submission.isError && (
+                  <ErrorNotice message={getInquiryErrorMessage(submission.error)} className="mb-4" />
+                )}
+
                 {/* Big submit button */}
                 <motion.button
                   id="send-trip-inquiry-btn"
-                  whileHover={{ scale: 1.02, boxShadow: '0 20px 60px rgba(0,207,200,0.45)' }}
+                  type="submit"
+                  whileHover={{ scale: 1.02, boxShadow: '0 20px 60px rgba(11,39,34,0.35)' }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={handleSubmit}
-                  disabled={submitState === 'loading'}
+                  disabled={submission.isLoading}
                   className="w-full py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-3 transition-all"
                   style={{
-                    background: submitState === 'loading'
+                    background: submission.isLoading
                       ? 'linear-gradient(135deg, #94A3B8, #CBD5E1)'
-                      : 'linear-gradient(135deg, #00CFC8 0%, #0EA5E9 100%)',
-                    boxShadow: submitState === 'loading' ? 'none' : '0 8px 32px rgba(0,207,200,0.35)',
-                    cursor: submitState === 'loading' ? 'not-allowed' : 'pointer',
+                      : 'linear-gradient(135deg, #123D36 0%, #0B2722 100%)',
+                    boxShadow: submission.isLoading ? 'none' : '0 8px 28px rgba(11,39,34,0.28)',
+                    cursor: submission.isLoading ? 'not-allowed' : 'pointer',
                   }}
                 >
-                  {submitState === 'loading' ? (
+                  {submission.isLoading ? (
                     <>
                       <motion.div
                         animate={{ rotate: 360 }}
@@ -1060,7 +829,7 @@ export default function DestinationPage() {
                   Our expert will call or WhatsApp you within 24 hours
                 </p>
               </div>
-            </div>
+            </form>
           </motion.div>
         )}
 
@@ -1092,7 +861,7 @@ export default function DestinationPage() {
                       style={{ background: '#fff', border: '1px solid #E2E8F0', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}
                     >
                       <div className="relative h-36 overflow-hidden">
-                        <img src={nearby.stateImage} alt={nearby.name} className="w-full h-full object-cover" />
+                        <SafeImage src={nearby.stateImage} alt={nearby.name} className="w-full h-full object-cover" />
                         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%)' }} />
                         <div className="absolute bottom-3 left-4">
                           <h3 className="text-white font-bold text-lg">{nearby.name}</h3>
@@ -1101,11 +870,11 @@ export default function DestinationPage() {
                       </div>
                       <div className="p-4 flex items-center justify-between">
                         <span className="text-sm text-slate-500">{nearby.places?.length || 0} attractions</span>
-                        <Link to={`/destination/${nearby.slug}?date=${date}&guests=${encodeURIComponent(guests)}`}>
+                        <Link to={buildDestinationDetailUrl(nearby.slug, { date, guests })}>
                           <motion.button
                             whileHover={{ scale: 1.05 }}
                             className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white"
-                            style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}
+                            style={{ background: '#123D36' }}
                           >
                             Explore <ChevronRight className="w-3.5 h-3.5" />
                           </motion.button>
@@ -1137,12 +906,14 @@ export default function DestinationPage() {
                 animate={{ y: 0 }}
                 exit={{ y: 80 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                className="fixed bottom-0 left-0 right-0 z-40 lg:hidden px-4 pb-4"
+                className="fixed bottom-0 left-0 right-0 z-30 lg:hidden px-4 pt-2"
+                style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
               >
                 <button
+                  type="button"
                   onClick={() => setMobileSummaryOpen(true)}
-                  className="w-full rounded-2xl px-5 py-4 flex items-center justify-between text-white shadow-2xl"
-                  style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)', boxShadow: '0 -4px 32px rgba(0,207,200,0.4)' }}
+                  className="w-full rounded-2xl px-5 py-3.5 flex items-center justify-between text-[#F8F5EF] shadow-2xl border border-[#E7BE7B]/40"
+                  style={{ background: 'linear-gradient(135deg, #123D36, #0B2722)', boxShadow: '0 -6px 28px rgba(11,39,34,0.35)' }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
@@ -1153,7 +924,7 @@ export default function DestinationPage() {
                       <p className="text-sm font-bold">{selectedPlaces.length} Place{selectedPlaces.length > 1 ? 's' : ''} Selected</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm font-semibold">
+                  <div className="flex items-center gap-1.5 text-sm font-semibold text-[#E7BE7B]">
                     View <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
@@ -1169,8 +940,8 @@ export default function DestinationPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="fixed inset-0 z-40 lg:hidden"
-                  style={{ background: 'rgba(0,0,0,0.5)' }}
+                  className="fixed inset-0 z-[89] lg:hidden"
+                  style={{ background: 'rgba(11,39,34,0.6)' }}
                   onClick={() => setMobileSummaryOpen(false)}
                 />
                 <motion.div
@@ -1178,22 +949,23 @@ export default function DestinationPage() {
                   animate={{ y: 0 }}
                   exit={{ y: '100%' }}
                   transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                  className="fixed bottom-0 left-0 right-0 z-50 lg:hidden rounded-t-3xl overflow-hidden"
-                  style={{ background: '#fff', maxHeight: '85vh', overflowY: 'auto' }}
+                  className="fixed bottom-0 left-0 right-0 z-[90] lg:hidden rounded-t-3xl overflow-hidden bg-[#FFFDFA]"
+                  style={{ maxHeight: '85dvh', overflowY: 'auto', paddingBottom: 'env(safe-area-inset-bottom)' }}
                 >
-                  <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: '1px solid #F1F5F9' }}>
-                    <h3 className="font-bold text-slate-800">Your Trip</h3>
+                  <div className="flex items-center justify-between px-6 py-4 border-b border-[#E4DFD5]">
+                    <h3 className="font-bold text-[#172822]">Your Trip</h3>
                     <button
+                      type="button"
+                      aria-label="Close trip summary"
                       onClick={() => setMobileSummaryOpen(false)}
-                      className="w-8 h-8 rounded-full flex items-center justify-center"
-                      style={{ background: '#F1F5F9' }}
+                      className="w-10 h-10 rounded-full flex items-center justify-center bg-[#F2EDE4] text-[#172822] hover:bg-[#E6EFE9]"
                     >
-                      <X className="w-4 h-4 text-slate-500" />
+                      <X className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="p-6">
                     <TripSummaryCard
-                      city={city}
+                      subtitle={`${city.name}, ${city.state}`}
                       selectedPlaces={selectedPlaces}
                       removePlace={removePlace}
                       onScrollToForm={() => {
@@ -1208,97 +980,6 @@ export default function DestinationPage() {
           </AnimatePresence>
         </>
       )}
-    </div>
-  );
-}
-
-// ─── Trip Summary Card ────────────────────────────────────────
-function TripSummaryCard({ city, selectedPlaces, removePlace, onScrollToForm }) {
-  return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '1.5px solid #E2E8F0', background: '#fff', boxShadow: '0 8px 32px rgba(0,0,0,0.06)' }}>
-      {/* Header */}
-      <div
-        className="px-5 py-4"
-        style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}
-      >
-        <div className="flex items-center gap-2 mb-1">
-          <ListChecks className="w-5 h-5 text-white" />
-          <h3 className="font-bold text-white">Your Trip</h3>
-        </div>
-        <p className="text-white/80 text-xs">{city.name}, {city.state}</p>
-      </div>
-
-      <div className="p-5">
-        {selectedPlaces.length === 0 ? (
-          <div className="text-center py-6">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3" style={{ background: '#F1F5F9' }}>
-              <MapPin className="w-5 h-5 text-slate-300" />
-            </div>
-            <p className="text-sm text-slate-400 font-medium">No places selected yet</p>
-            <p className="text-xs text-slate-300 mt-1">Tap an attraction to add it</p>
-          </div>
-        ) : (
-          <>
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                Selected Places
-              </p>
-              <span
-                className="text-xs font-bold px-2.5 py-1 rounded-full"
-                style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)', color: '#fff' }}
-              >
-                {selectedPlaces.length}
-              </span>
-            </div>
-
-            <div className="space-y-2 mb-5">
-              <AnimatePresence>
-                {selectedPlaces.map((name) => (
-                  <motion.div
-                    key={name}
-                    layout
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 10, height: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="flex items-center gap-2.5 group"
-                  >
-                    <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
-                      style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}>
-                      <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                    </div>
-                    <p className="text-sm text-slate-700 font-medium flex-1 leading-tight">{name}</p>
-                    <button
-                      onClick={() => removePlace(name)}
-                      className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                      style={{ background: '#FEE2E2' }}
-                    >
-                      <X className="w-3 h-3 text-rose-500" />
-                    </button>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-
-            <div className="pt-4" style={{ borderTop: '1px solid #F1F5F9' }}>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-slate-500">Total Selected</span>
-                <span className="text-sm font-bold" style={{ color: '#00CFC8' }}>{selectedPlaces.length} Places</span>
-              </div>
-              <motion.button
-                whileHover={{ scale: 1.03, boxShadow: '0 8px 24px rgba(0,207,200,0.35)' }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onScrollToForm}
-                className="w-full py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2"
-                style={{ background: 'linear-gradient(135deg, #00CFC8, #0EA5E9)' }}
-              >
-                <Send className="w-4 h-4" />
-                Fill Trip Details
-              </motion.button>
-            </div>
-          </>
-        )}
-      </div>
     </div>
   );
 }

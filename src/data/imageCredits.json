@@ -1,0 +1,682 @@
+{
+  "banners/collection-himalaya": {
+    "title": "Deodar forest trail to sunlit Himalayan peaks (original editorial artwork)",
+    "author": "Safar Hamara (AI-generated visual)",
+    "license": "Original brand artwork",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Safar Hamara AI Editorial"
+  },
+  "banners/collection-royal": {
+    "title": "Rajasthan scalloped sandstone courtyard (original editorial artwork)",
+    "author": "Safar Hamara (AI-generated visual)",
+    "license": "Original brand artwork",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Safar Hamara AI Editorial"
+  },
+  "banners/collection-spiritual": {
+    "title": "Dawn river ghats with floating terracotta diyas (original editorial artwork)",
+    "author": "Safar Hamara (AI-generated visual)",
+    "license": "Original brand artwork",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Safar Hamara AI Editorial"
+  },
+  "banners/contact": {
+    "title": "Sandstone heritage courtyard doorway and brass lantern (original editorial artwork)",
+    "author": "Safar Hamara (AI-generated visual)",
+    "license": "Original brand artwork",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Safar Hamara AI Editorial"
+  },
+  "banners/destinations": {
+    "title": "Udaipur City Palace.jpg",
+    "author": "Henrik Bennetsen",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Udaipur_City_Palace.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "banners/explore-cta": {
+    "title": "20191219 Fort Amber, Amer, Jaipur 0955 9481.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "banners/home-cta": {
+    "title": "Jaisalmer forteresse.jpg",
+    "author": "Gérard Janot",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaisalmer_forteresse.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/agra": {
+    "title": "Taj Mahal (Edited).jpeg",
+    "author": "Yann; edited by Jim Carter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/darjeeling": {
+    "title": "DarjeelingTrainFruitshop (2).jpg",
+    "author": "Arne Hückelheim 2010-09-21 12:41:53 This is a cropped in which the glare has been lessened",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DarjeelingTrainFruitshop_(2).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/jaipur": {
+    "title": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/leh-ladakh": {
+    "title": "Thikse Monastery .jpg",
+    "author": "Aksveer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thikse_Monastery_.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/manali": {
+    "title": "Manali City.jpg",
+    "author": "Neerajsinghazm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manali_City.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/rishikesh": {
+    "title": "Rishikesh-Lakshman Jhula by Kaustubh Nayyar.jpg",
+    "author": "KaustubhNayyar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/shimla": {
+    "title": "Landscape of Shimla , Himachal Pradesh.jpg",
+    "author": "Navneet Sharma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Shimla_,_Himachal_Pradesh.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cities/udaipur": {
+    "title": "Udaipur Lake India.JPG",
+    "author": "Uri Sittan Tripo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Udaipur_Lake_India.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "cities/varanasi-banaras": {
+    "title": "Varanasi, India, Ghats, Cremation ceremony in progress.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Varanasi,_India,_Ghats,_Cremation_ceremony_in_progress.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "destinations/andaman": {
+    "title": "Ross Island (Netaji Subhas Bose Island).jpg",
+    "author": "Travelira",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ross_Island_(Netaji_Subhas_Bose_Island).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "destinations/goa": {
+    "title": "Palolem Beach, South Goa.jpg",
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palolem_Beach,_South_Goa.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "destinations/kerala": {
+    "title": "House Boat DSW.jpg",
+    "author": "Augustus Binu : flickr",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:House_Boat_DSW.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "experiences/backwaters-nature": {
+    "title": "NohKaLikai Falls V2 Wiki.jpg",
+    "author": "Vikramjit Kakati",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:NohKaLikai_Falls_V2_Wiki.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "experiences/beach-holidays": {
+    "title": "Varkala beach from above.jpg",
+    "author": "Kondephy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Varkala_beach_from_above.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "experiences/heritage-culture": {
+    "title": "Fatehput Sikiri Buland Darwaza gate 2010.jpg",
+    "author": "Marcin Białek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "experiences/mountain-adventures": {
+    "title": "Snow capped Mountains near Rohtang Pass, Kullu-Manali.jpg",
+    "author": "Anjalichauhan525",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snow_capped_Mountains_near_Rohtang_Pass,_Kullu-Manali.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "experiences/romantic-escapes": {
+    "title": "Udaipur Lake Palace.jpg",
+    "author": "user:Flicka",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Udaipur_Lake_Palace.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "experiences/spiritual-journeys": {
+    "title": "The Golden Temple of Amrithsar 7.jpg",
+    "author": "Shagil Kannur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Golden_Temple_of_Amrithsar_7.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/chand-baori": {
+    "title": "Chand Baori perspective panorama (July 2022).jpg",
+    "author": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chand_Baori_perspective_panorama_(July_2022).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/dawn-himalaya": {
+    "title": "Kangchenjunga PangPema.JPG",
+    "author": "Tomabarker",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_PangPema.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/hampi-boulders": {
+    "title": "Flat elevation of Lotus Mahal, Hampi (Closeup).jpg",
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flat_elevation_of_Lotus_Mahal,_Hampi_(Closeup).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/jodhpur-doorway": {
+    "title": "Mehrangarh Fort sanhita.jpg",
+    "author": "Sanhitasinha",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_sanhita.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/kathakali": {
+    "title": "Kathakali -Play with Kaurava.jpg",
+    "author": "Bhoomi at Malayalam Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kathakali_-Play_with_Kaurava.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/meenakshi-gopuram": {
+    "title": "An aerial view of Madurai city from atop of Meenakshi Amman temple.jpg",
+    "author": "எஸ்ஸார்",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/nubra-valley": {
+    "title": "5 Nubra valley.jpg",
+    "author": "Addy6697",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:5_Nubra_valley.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/peacock": {
+    "title": "Peacock on tree (52077240794).jpg",
+    "author": "Kandukuru Nagarjun from Bangalore, India",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peacock_on_tree_(52077240794).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/phool": {
+    "title": "Tagetes x erecta1.jpg",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Tagetes_x_erecta1.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/pushkar-fair": {
+    "title": "(A) Camel Pushkar fair.jpg",
+    "author": "sheetal saini",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:(A)_Camel_Pushkar_fair.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/spice-market": {
+    "title": "Common Indian spices.jpg",
+    "author": "PilotChicago",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Indian_spices.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "gallery/tea-pickers": {
+    "title": "Munnar Overview.jpg",
+    "author": "Kondephy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Munnar_Overview.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "hero/hero-india": {
+    "title": "Golden-hour sandstone balcony overlooking Himalayan valley (original editorial artwork)",
+    "author": "Safar Hamara (AI-generated visual)",
+    "license": "Original brand artwork",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Safar Hamara AI Editorial"
+  },
+  "hero/hero-mobile": {
+    "title": "Dawn palace lake reflection (original editorial mobile artwork)",
+    "author": "Safar Hamara (AI-generated visual)",
+    "license": "Original brand artwork",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Safar Hamara AI Editorial"
+  },
+  "packages/goa-beach-escape": {
+    "title": "Agonda beach.JPG",
+    "author": "Sobarwiki",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Agonda_beach.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "packages/gold-experience": {
+    "title": "Nahargarh 13.jpg",
+    "author": "Sanyam Bahga",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/himalayan-adventure-trek": {
+    "title": "Valley of flowers national park, Uttarakhand, India 03 (edit).jpg",
+    "author": "Original: Rohit Sharma Derivative work: UnpetitproleX",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/kashmir-valley-tour": {
+    "title": "Ancient Temple, Gulmarg.jpg",
+    "author": "Anurag Kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ancient_Temple,_Gulmarg.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/kerala-backwater-bliss": {
+    "title": "Alappuzha Boat Beauty W.jpg",
+    "author": "Augustus Binu/ facebook",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alappuzha_Boat_Beauty_W.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/kerala-backwater-luxury-escape": {
+    "title": "Kumarkom.jpg",
+    "author": "Jigyasu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kumarkom.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/platinum-journey": {
+    "title": "1996 -218-20A Jodhpur Hotel Umaid Bhawan Palace (2233393509).jpg",
+    "author": "Dan Lundberg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233393509).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/royal-rajasthan-circuit": {
+    "title": "Thar desert Rajasthan India.jpg",
+    "author": "sushmita balasubramani",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thar_desert_Rajasthan_India.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/silver-getaway": {
+    "title": "Sunset at Calangute.jpg",
+    "author": "Aditya Mandke",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Calangute.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "packages/varanasi-spiritual-journey": {
+    "title": "Dasaswamedh ghat-varanasi india-andres larin.jpg",
+    "author": "Saaremees",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dasaswamedh_ghat-varanasi_india-andres_larin.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/andaman-and-nicobar-islands": {
+    "title": "Radha Nagar beach, Havelock Island, Andamn, India- Sun set view.jpg",
+    "author": "Harvinder Chandigarh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Radha_Nagar_beach,_Havelock_Island,_Andamn,_India-_Sun_set_view.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/andhra-pradesh": {
+    "title": "Tirumala Venkateswara Temple, Andhra Pradesh",
+    "author": "Nikhilb239",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tirumala_090615.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/arunachal-pradesh": {
+    "title": "Tawang Monastery, Arunachal Pradesh",
+    "author": "Rumelade",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:TawangMonastery.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/assam": {
+    "title": "Kaziranga National Park, Assam",
+    "author": "Diganta Talukdar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/bihar": {
+    "title": "Mahabodhi Temple, Bodh Gaya, Bihar",
+    "author": "Bpilgrim",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahabodhitemple.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/chandigarh": {
+    "title": "Palace of Assembly Chandigarh 2006.jpg",
+    "author": "duncid",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Assembly_Chandigarh_2006.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/chhattisgarh": {
+    "title": "Chitrakote Falls, Chhattisgarh",
+    "author": "Iamg at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chitrakot_waterfalls.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "states/dadra-and-nagar-haveli-and-daman-and-diu": {
+    "title": "Diu,Gujarat,India (37).jpg",
+    "author": "Srinath G M",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Diu,Gujarat,India_(37).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/delhi": {
+    "title": "Tomb of Humayun, Delhi.jpg",
+    "author": "Muhammad Mahdi Karim",
+    "license": "GFDL 1.2",
+    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_Humayun,_Delhi.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/goa": {
+    "title": "Goa regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/gujarat": {
+    "title": "Sun Temple, Modhera, Gujarat",
+    "author": "Musafir kanya",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Surya_mandhir.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/haryana": {
+    "title": "Brahma Sarovar, Kurukshetra, Haryana",
+    "author": "Sid Sharma5911",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Holy_pic_kkr.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/himachal-pradesh": {
+    "title": "Himachal Pradesh regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/jammu-kashmir": {
+    "title": "Dal Lake, Srinagar, Jammu & Kashmir",
+    "author": "Suhail Skindar Sofi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/jharkhand": {
+    "title": "Hundru Falls, Jharkhand",
+    "author": "Kingshuk Mondal",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India_4.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/karnataka": {
+    "title": "Hampi, Karnataka",
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wide_angle_of_Galigopuram_of_Virupaksha_Temple,_Hampi_(04)_(cropped).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/kerala": {
+    "title": "Kerala regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/ladakh": {
+    "title": "Leh Palace 2011.jpg",
+    "author": "KennyOMG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Leh_Palace_2011.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/lakshadweep": {
+    "title": "Agatti Airstrip.jpg",
+    "author": "Julio",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Agatti_Airstrip.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/madhya-pradesh": {
+    "title": "Khajuraho Temples, Madhya Pradesh",
+    "author": "PLBechly",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Khajuraho.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/maharashtra": {
+    "title": "Maharashtra regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/manipur": {
+    "title": "Loktak Lake, Manipur",
+    "author": "Sudiptorana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Loktak_Lake.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/meghalaya": {
+    "title": "Living Root Bridge, Meghalaya",
+    "author": "Arshiya Urveeja Bose",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_root_bridges,_Nongriat_village,_Meghalaya2.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/mizoram": {
+    "title": "Vantawng Falls, Mizoram",
+    "author": "Georgeluvpotato",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vantawng_Falls_in_1990s.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/nagaland": {
+    "title": "Dzuko Valley, Nagaland",
+    "author": "Samudra Bikash Hazarika (derivative work on Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_(edit).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/odisha": {
+    "title": "Konark Sun Temple, Odisha",
+    "author": "Subham9423",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/puducherry": {
+    "title": "Pondicherry-Rock beach aerial view.jpg",
+    "author": "Karthik Easvur",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/punjab": {
+    "title": "Punjab regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/rajasthan": {
+    "title": "Rajasthan regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/sikkim": {
+    "title": "Rumtek Monastery, Sikkim",
+    "author": "Anjan Kumar Kundu",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rumtek_Monastery_alias_Dharma_Chakra_Centre_near_Gangtok,_East_Sikkim_09.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/tamil-nadu": {
+    "title": "Tamil Nadu regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/telangana": {
+    "title": "Charminar, Hyderabad, Telangana",
+    "author": "DidierTais",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_1.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/tripura": {
+    "title": "Ujjayanta Palace, Agartala, Tripura",
+    "author": "Sharada Prasad CS",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "states/uttar-pradesh": {
+    "title": "Uttar Pradesh regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/uttarakhand": {
+    "title": "Uttarakhand regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  },
+  "states/west-bengal": {
+    "title": "West Bengal regional photograph",
+    "author": "Photographer attribution pending confirmation",
+    "license": "Legacy asset — verification pending",
+    "licenseUrl": "",
+    "page": "",
+    "source": "Legacy Repository Asset"
+  }
+}

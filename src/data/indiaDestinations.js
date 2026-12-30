@@ -1,6 +1,9 @@
+import { STATE_IMAGE_MAP } from './imageManifest.js';
 // ─────────────────────────────────────────────────────────────
 // Comprehensive India Destinations Database — State & City Wise
 // ─────────────────────────────────────────────────────────────
+
+import { ADMIN_TYPES, STATE_ADMIN_META } from '../domain/travelSchema.js';
 
 const indiaDestinations = [
   // ══════════════════════════════════════════════════════════
@@ -10,8 +13,8 @@ const indiaDestinations = [
     state: 'Uttarakhand',
     nickname: 'Dev Bhoomi',
     icon: '🏔️',
-    gradient: 'linear-gradient(135deg, #0EA5E9, #06B6D4)',
-    image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=800&auto=format&fit=crop',
+    gradient: 'linear-gradient(135deg, #123D36, #0B2722)',
+    image: STATE_IMAGE_MAP['Uttarakhand'],
     description: 'The Land of Gods — home to sacred rivers, mighty Himalayan peaks, ancient temples, and serene hill stations.',
     cities: [
       {
@@ -182,7 +185,7 @@ const indiaDestinations = [
     nickname: 'Land of Snow',
     icon: '❄️',
     gradient: 'linear-gradient(135deg, #8B5CF6, #EC4899)',
-    image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Himachal Pradesh'],
     description: 'Snow-capped mountains, ancient monasteries, lush valleys, and vibrant Tibetan culture in the western Himalayas.',
     cities: [
       {
@@ -283,7 +286,7 @@ const indiaDestinations = [
     nickname: 'Paradise on Earth',
     icon: '🌸',
     gradient: 'linear-gradient(135deg, #F43F5E, #FB923C)',
-    image: 'https://images.unsplash.com/photo-1597074866923-dc0589150358?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Jammu & Kashmir'],
     description: 'The crown jewel of India — breathtaking valleys, pristine lakes, ancient temples, and the legendary Dal Lake houseboats.',
     cities: [
       {
@@ -350,6 +353,22 @@ const indiaDestinations = [
           { name: 'Mubarak Mandi Palace', desc: 'Royal palace complex blending Mughal and Baroque styles', type: 'Heritage' },
         ]
       },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // LADAKH — Union Territory (split from J&K effective 31 Oct 2019)
+  // ══════════════════════════════════════════════════════════
+  {
+    state: 'Ladakh',
+    administrativeType: ADMIN_TYPES.UNION_TERRITORY,
+    nickname: 'Land of High Passes',
+    icon: '🏔️',
+    gradient: 'linear-gradient(135deg, #123D36, #2C6A54)',
+    image: STATE_IMAGE_MAP['Ladakh'],
+    description: 'High-altitude Himalayan Union Territory known for Pangong Tso, Nubra Valley, Buddhist monasteries, and dramatic mountain passes.',
+    verifiedSources: ['india.gov.in', 'incredibleindia.gov.in'],
+    cities: [
       {
         name: 'Leh-Ladakh',
         type: 'Land of High Passes',
@@ -377,7 +396,7 @@ const indiaDestinations = [
     nickname: 'Land of Kings',
     icon: '🏰',
     gradient: 'linear-gradient(135deg, #F59E0B, #EF4444)',
-    image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Rajasthan'],
     description: 'Majestic forts, opulent palaces, vast golden deserts, vibrant culture, and legendary Rajput hospitality.',
     cities: [
       {
@@ -494,7 +513,7 @@ const indiaDestinations = [
     nickname: 'Heritage of India',
     icon: '🕌',
     gradient: 'linear-gradient(135deg, #6366F1, #8B5CF6)',
-    image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Uttar Pradesh'],
     description: 'The heartland of Indian civilization — home to the Taj Mahal, sacred Ganga, and the holiest cities of Hinduism and Buddhism.',
     cities: [
       {
@@ -586,7 +605,7 @@ const indiaDestinations = [
     nickname: 'Heart of India',
     icon: '🐅',
     gradient: 'linear-gradient(135deg, #059669, #10B981)',
-    image: 'https://images.unsplash.com/photo-1590071089561-39dfdd04ed29?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Madhya Pradesh'],
     description: 'The geographic and cultural heart of India — ancient temples, tiger reserves, Buddhist stupas, and tribal heritage.',
     cities: [
       {
@@ -692,7 +711,7 @@ const indiaDestinations = [
     nickname: 'Land of Legends',
     icon: '🏛️',
     gradient: 'linear-gradient(135deg, #14B8A6, #06B6D4)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Haryana'],
     description: 'The land of the Mahabharata — Kurukshetra\'s battlefields, Surajkund\'s heritage fairs, and the gateway to North India.',
     cities: [
       {
@@ -774,7 +793,7 @@ const indiaDestinations = [
     nickname: 'Pearl of the Orient',
     icon: '🏖️',
     gradient: 'linear-gradient(135deg, #F97316, #FBBF24)',
-    image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Goa'],
     description: 'India\'s smallest state with the biggest party scene — golden beaches, Portuguese heritage, spice plantations, and vibrant nightlife.',
     cities: [
       {
@@ -828,7 +847,7 @@ const indiaDestinations = [
     nickname: 'God\'s Own Country',
     icon: '🌴',
     gradient: 'linear-gradient(135deg, #059669, #34D399)',
-    image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Kerala'],
     description: 'Serene backwaters, Ayurvedic wellness, lush tea gardens, pristine beaches, and one of the highest literacy rates in India.',
     cities: [
       {
@@ -912,7 +931,7 @@ const indiaDestinations = [
     nickname: 'One State, Many Worlds',
     icon: '🏯',
     gradient: 'linear-gradient(135deg, #DC2626, #F97316)',
-    image: 'https://images.unsplash.com/photo-1600100397608-82137e65481f?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Karnataka'],
     description: 'From the Silicon Valley of India to ancient Hampi ruins, coffee plantations to coastal temples — Karnataka has it all.',
     cities: [
       {
@@ -986,7 +1005,7 @@ const indiaDestinations = [
     nickname: 'Land of Temples',
     icon: '🛕',
     gradient: 'linear-gradient(135deg, #7C3AED, #A78BFA)',
-    image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Tamil Nadu'],
     description: 'Magnificent Dravidian temples, pristine beaches, hill stations, and the cradle of classical South Indian culture.',
     cities: [
       {
@@ -1057,7 +1076,7 @@ const indiaDestinations = [
     nickname: 'Kohinoor of India',
     icon: '💎',
     gradient: 'linear-gradient(135deg, #2563EB, #7C3AED)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Andhra Pradesh'],
     description: 'Rich Buddhist heritage, Tirupati\'s divine temples, Araku Valley\'s beauty, and a 974km coastline.',
     cities: [
       {
@@ -1105,7 +1124,7 @@ const indiaDestinations = [
     nickname: 'Heritage of Deccan',
     icon: '🕌',
     gradient: 'linear-gradient(135deg, #DB2777, #9333EA)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Telangana'],
     description: 'The Nizam\'s legacy — Charminar, Golconda Fort, Ramoji Film City, and a thriving tech capital with rich Deccani culture.',
     cities: [
       {
@@ -1144,7 +1163,7 @@ const indiaDestinations = [
     nickname: 'Land of Warriors',
     icon: '⚔️',
     gradient: 'linear-gradient(135deg, #EA580C, #DC2626)',
-    image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Maharashtra'],
     description: 'From Mumbai\'s Bollywood glamour to Ajanta\'s ancient caves, Maratha forts on every hill, and the Western Ghats\' lush beauty.',
     cities: [
       {
@@ -1206,7 +1225,7 @@ const indiaDestinations = [
     nickname: 'Land of Legends',
     icon: '🦁',
     gradient: 'linear-gradient(135deg, #D97706, #B45309)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Gujarat'],
     description: 'Home of Asiatic lions, the White Rann, Sabarmati heritage, ancient stepwells, and vibrant Gujarati culture.',
     cities: [
       {
@@ -1274,7 +1293,7 @@ const indiaDestinations = [
     nickname: 'Land of Five Rivers',
     icon: '🌾',
     gradient: 'linear-gradient(135deg, #F59E0B, #EF4444)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Punjab'],
     description: 'Golden Temple\'s divine aura, lush green farms, rich Sikh heritage, delicious cuisine, and the iconic Wagah Border ceremony.',
     cities: [
       {
@@ -1287,17 +1306,6 @@ const indiaDestinations = [
           { name: 'Partition Museum', desc: 'India\'s first museum dedicated to the 1947 partition', type: 'Museum' },
           { name: 'Gobindgarh Fort', desc: 'Renovated Sikh-era fort with light and sound show', type: 'Fort' },
           { name: 'Langar at Golden Temple', desc: 'World\'s largest free kitchen — feeds 100,000+ daily', type: 'Culture' },
-        ]
-      },
-      {
-        name: 'Chandigarh',
-        type: 'City Beautiful',
-        places: [
-          { name: 'Rock Garden', desc: 'Nek Chand\'s sculpture garden made from recycled waste — 40 acres', type: 'Heritage' },
-          { name: 'Sukhna Lake', desc: 'Man-made lake at Shivalik foothills — boating and walks', type: 'Lake' },
-          { name: 'Rose Garden', desc: 'Asia\'s largest rose garden with 1,600+ species', type: 'Garden' },
-          { name: 'Capitol Complex', desc: 'Le Corbusier\'s UNESCO-listed modernist government buildings', type: 'Heritage' },
-          { name: 'Elante Mall', desc: 'North India\'s largest mall with entertainment and dining', type: 'Shopping' },
         ]
       },
       {
@@ -1314,6 +1322,33 @@ const indiaDestinations = [
   },
 
   // ══════════════════════════════════════════════════════════
+  // CHANDIGARH — Union Territory (shared capital of Punjab & Haryana)
+  // ══════════════════════════════════════════════════════════
+  {
+    state: 'Chandigarh',
+    administrativeType: ADMIN_TYPES.UNION_TERRITORY,
+    nickname: 'The City Beautiful',
+    icon: '🌳',
+    gradient: 'linear-gradient(135deg, #123D36, #455A52)',
+    image: STATE_IMAGE_MAP['Chandigarh'] || '',
+    description: 'Planned Union Territory designed by Le Corbusier, serving as the shared capital of Punjab and Haryana with modernist architecture and gardens.',
+    verifiedSources: ['india.gov.in', 'whc.unesco.org'],
+    cities: [
+      {
+        name: 'Chandigarh',
+        type: 'City Beautiful',
+        places: [
+          { name: 'Rock Garden', desc: 'Nek Chand\'s sculpture garden made from recycled waste — 40 acres', type: 'Heritage' },
+          { name: 'Sukhna Lake', desc: 'Man-made lake at Shivalik foothills — boating and walks', type: 'Lake' },
+          { name: 'Rose Garden', desc: 'Asia\'s largest rose garden with 1,600+ species', type: 'Garden' },
+          { name: 'Capitol Complex', desc: 'Le Corbusier\'s UNESCO-listed modernist government buildings', type: 'Heritage' },
+          { name: 'Elante Mall', desc: 'North India\'s largest mall with entertainment and dining', type: 'Shopping' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════
   // WEST BENGAL — Cultural Capital
   // ══════════════════════════════════════════════════════════
   {
@@ -1321,7 +1356,7 @@ const indiaDestinations = [
     nickname: 'Cultural Capital',
     icon: '🎭',
     gradient: 'linear-gradient(135deg, #1D4ED8, #3B82F6)',
-    image: 'https://images.unsplash.com/photo-1558431382-27e303142255?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['West Bengal'],
     description: 'Kolkata\'s colonial grandeur, Darjeeling\'s tea gardens, Sundarbans\' Royal Bengal Tigers, and unmatched literary and artistic heritage.',
     cities: [
       {
@@ -1380,7 +1415,7 @@ const indiaDestinations = [
     nickname: 'Cradle of Civilization',
     icon: '📜',
     gradient: 'linear-gradient(135deg, #CA8A04, #A16207)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Bihar'],
     description: 'Birthplace of Buddhism and Jainism, ancient Nalanda University, Mahabodhi Temple, and the Sonepur Mela.',
     cities: [
       {
@@ -1426,7 +1461,7 @@ const indiaDestinations = [
     nickname: 'Land of Forests',
     icon: '🌳',
     gradient: 'linear-gradient(135deg, #15803D, #4ADE80)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Jharkhand'],
     description: 'Dense forests, spectacular waterfalls, Jain pilgrimage at Parasnath, tribal culture, and the industrial city of Jamshedpur.',
     cities: [
       {
@@ -1470,7 +1505,7 @@ const indiaDestinations = [
     nickname: 'Soul of India',
     icon: '🎨',
     gradient: 'linear-gradient(135deg, #0369A1, #38BDF8)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Odisha'],
     description: 'Architectural marvels at Konark, Jagannath Puri\'s divine rath yatra, tribal heritage, and pristine Chilika Lake.',
     cities: [
       {
@@ -1515,7 +1550,7 @@ const indiaDestinations = [
     nickname: 'Rice Bowl of India',
     icon: '🌿',
     gradient: 'linear-gradient(135deg, #166534, #86EFAC)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Chhattisgarh'],
     description: 'Untouched natural beauty, spectacular waterfalls, ancient cave temples, tribal culture, and dense forests rich in biodiversity.',
     cities: [
       {
@@ -1559,7 +1594,7 @@ const indiaDestinations = [
     nickname: 'Gateway to Northeast',
     icon: '🦏',
     gradient: 'linear-gradient(135deg, #15803D, #22C55E)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Assam'],
     description: 'One-horned rhinos at Kaziranga, Brahmaputra river islands, world-famous Assam tea, ancient Kamakhya Temple, and Bihu festivals.',
     cities: [
       {
@@ -1614,7 +1649,7 @@ const indiaDestinations = [
     nickname: 'Abode of Clouds',
     icon: '☁️',
     gradient: 'linear-gradient(135deg, #0891B2, #67E8F9)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Meghalaya'],
     description: 'Living root bridges, cleanest village in Asia, wettest place on Earth, stunning limestone caves, and emerald waterfalls.',
     cities: [
       {
@@ -1671,7 +1706,7 @@ const indiaDestinations = [
     nickname: 'Hidden Kingdom',
     icon: '🏔️',
     gradient: 'linear-gradient(135deg, #4F46E5, #818CF8)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Sikkim'],
     description: 'India\'s first organic state — Kanchenjunga views, ancient monasteries, Tsomgo Lake, and the cleanest state in India.',
     cities: [
       {
@@ -1719,7 +1754,7 @@ const indiaDestinations = [
     nickname: 'Land of Dawn-Lit Mountains',
     icon: '🌅',
     gradient: 'linear-gradient(135deg, #0D9488, #5EEAD4)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Arunachal Pradesh'],
     description: 'India\'s easternmost state where the sun rises first — Tawang\'s monasteries, pristine valleys, and 26 tribal communities.',
     cities: [
       {
@@ -1764,7 +1799,7 @@ const indiaDestinations = [
     nickname: 'Land of Festivals',
     icon: '🎪',
     gradient: 'linear-gradient(135deg, #B91C1C, #F87171)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Nagaland'],
     description: 'Home of the Hornbill Festival, warrior tribal heritage, stunning hill villages, and the vibrant Naga culture.',
     cities: [
       {
@@ -1807,7 +1842,7 @@ const indiaDestinations = [
     nickname: 'Jewel of India',
     icon: '💠',
     gradient: 'linear-gradient(135deg, #7C3AED, #C084FC)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Manipur'],
     description: 'The floating lake of Loktak, Sangai dancing deer, Ima Keithel women\'s market, and the birthplace of modern polo.',
     cities: [
       {
@@ -1842,7 +1877,7 @@ const indiaDestinations = [
     nickname: 'Land of the Hill People',
     icon: '⛰️',
     gradient: 'linear-gradient(135deg, #0E7490, #22D3EE)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Mizoram'],
     description: 'Rolling blue hills, bamboo forests, cheerful Mizo culture, and one of India\'s most peaceful and literate states.',
     cities: [
       {
@@ -1877,7 +1912,7 @@ const indiaDestinations = [
     nickname: 'Land of Fourteen Gods',
     icon: '🏛️',
     gradient: 'linear-gradient(135deg, #9333EA, #D946EF)',
-    image: 'https://images.unsplash.com/photo-1590766940554-634a77a5a6ad?q=80&w=800&auto=format&fit=crop',
+    image: STATE_IMAGE_MAP['Tripura'],
     description: 'Rock-cut sculptures at Unakoti, Neermahal water palace, ancient temples, and the harmonious coexistence of 19 tribal communities.',
     cities: [
       {
@@ -1902,19 +1937,232 @@ const indiaDestinations = [
       },
     ]
   },
+
+  // ══════════════════════════════════════════════════════════
+  // ANDAMAN AND NICOBAR ISLANDS — Union Territory
+  // ══════════════════════════════════════════════════════════
+  {
+    state: 'Andaman and Nicobar Islands',
+    administrativeType: ADMIN_TYPES.UNION_TERRITORY,
+    nickname: 'Emerald Archipelago',
+    icon: '🏝️',
+    gradient: 'linear-gradient(135deg, #123D36, #1A5E56)',
+    image: STATE_IMAGE_MAP['Andaman and Nicobar Islands'],
+    description: 'Archipelago in the Bay of Bengal known for coral reefs, clear coastal waters, tropical forests, and India\'s colonial history at Cellular Jail.',
+    verifiedSources: ['incredibleindia.gov.in', 'andaman.nic.in'],
+    cities: [
+      {
+        name: 'Sri Vijaya Puram (Port Blair)',
+        type: 'UT Capital Island Hub',
+        places: [
+          { name: 'Cellular Jail National Memorial', desc: 'Historic colonial prison memorial commemorating India\'s freedom fighters', type: 'Heritage' },
+          { name: 'Netaji Subhas Chandra Bose Island (Ross Island)', desc: 'Former administrative island with preserved British-era ruins and coastal views', type: 'Heritage' },
+          { name: 'Corbyn\'s Cove Beach', desc: 'Palm-lined coastal bay close to the capital city', type: 'Beach' },
+          { name: 'Samudrika Naval Marine Museum', desc: 'Museum showcasing marine ecology, corals, and island heritage', type: 'Museum' },
+        ]
+      },
+      {
+        name: 'Swaraj Dweep (Havelock Island)',
+        type: 'Island Destination',
+        places: [
+          { name: 'Radhanagar Beach', desc: 'Wide white-sand western shore framed by tropical forest', type: 'Beach' },
+          { name: 'Elephant Beach', desc: 'Coral-reef bay visited for snorkelling and water activities', type: 'Beach' },
+          { name: 'Kalapathar Beach', desc: 'Quiet eastern coastline dotted with black rock outcrops', type: 'Beach' },
+        ]
+      },
+      {
+        name: 'Shaheed Dweep (Neil Island)',
+        type: 'Island Destination',
+        places: [
+          { name: 'Bharatpur Beach', desc: 'Shallow lagoon beach with coral viewing and gentle surf', type: 'Beach' },
+          { name: 'Laxmanpur Beach', desc: 'Broad sunset coastline on the island\'s western edge', type: 'Beach' },
+          { name: 'Natural Bridge (Howrah Bridge)', desc: 'Naturally formed coral rock arch visible during low tide', type: 'Landmark' },
+        ]
+      },
+      {
+        name: 'Baratang',
+        type: 'Nature & Caves',
+        places: [
+          { name: 'Baratang Limestone Caves', desc: 'Limestone cave formations reached by boat through mangrove creeks', type: 'Nature' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // DADRA AND NAGAR HAVELI AND DAMAN AND DIU — Union Territory
+  // ══════════════════════════════════════════════════════════
+  {
+    state: 'Dadra and Nagar Haveli and Daman and Diu',
+    administrativeType: ADMIN_TYPES.UNION_TERRITORY,
+    nickname: 'Coastal Heritage & Forests',
+    icon: '🏰',
+    gradient: 'linear-gradient(135deg, #123D36, #B64E32)',
+    image: STATE_IMAGE_MAP['Dadra and Nagar Haveli and Daman and Diu'] || '',
+    description: 'Merged western Union Territory pairing Portuguese-era coastal forts and beaches in Daman and Diu with forested lakes and tribal heritage in Silvassa.',
+    verifiedSources: ['india.gov.in', 'incredibleindia.gov.in'],
+    cities: [
+      {
+        name: 'Daman',
+        type: 'UT Capital',
+        places: [
+          { name: 'Moti Daman Fort', desc: '16th-century Portuguese coastal fortification enclosing churches and historic lanes', type: 'Fort' },
+          { name: 'Jampore Beach', desc: 'Calm tidal beach south of Daman suited for shoreline walks', type: 'Beach' },
+          { name: 'Devka Beach', desc: 'Rocky waterfront promenade lined with gardens and eateries', type: 'Beach' },
+        ]
+      },
+      {
+        name: 'Diu',
+        type: 'Island Heritage Town',
+        places: [
+          { name: 'Diu Fort', desc: 'Sea-facing Portuguese citadel overlooking the Arabian Sea', type: 'Fort' },
+          { name: 'Naida Caves', desc: 'Network of sunlit sandstone hollows just outside the fort walls', type: 'Heritage' },
+          { name: 'Nagoa Beach', desc: 'Horseshoe-shaped bay fringed by Hoka palm groves', type: 'Beach' },
+        ]
+      },
+      {
+        name: 'Silvassa',
+        type: 'Forest & Tribal Heritage',
+        places: [
+          { name: 'Vanganga Lake Garden', desc: 'Island garden with footbridges set within a peaceful lake', type: 'Garden' },
+          { name: 'Dudhni Lake', desc: 'Reservoir surrounded by Western Ghats hills along the Damanganga River', type: 'Lake' },
+          { name: 'Tribal Cultural Museum', desc: 'Museum documenting Warli, Kokna, and regional tribal crafts and traditions', type: 'Museum' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // DELHI — National Capital Territory (Union Territory)
+  // ══════════════════════════════════════════════════════════
+  {
+    state: 'Delhi',
+    administrativeType: ADMIN_TYPES.UNION_TERRITORY,
+    nickname: 'National Capital Territory',
+    icon: '🏛️',
+    gradient: 'linear-gradient(135deg, #123D36, #B64E32)',
+    image: STATE_IMAGE_MAP['Delhi'] || '',
+    description: 'India\'s capital territory uniting UNESCO-listed Mughal and Sultanate monuments, Lutyens\' boulevards, museums, and centuries-old bazaars.',
+    verifiedSources: ['india.gov.in', 'incredibleindia.gov.in', 'whc.unesco.org'],
+    cities: [
+      {
+        name: 'New Delhi',
+        type: 'National Capital',
+        places: [
+          { name: 'Humayun\'s Tomb', desc: 'UNESCO World Heritage garden-tomb that inspired later Mughal architecture', type: 'Heritage' },
+          { name: 'Qutub Minar', desc: 'UNESCO-listed brick minaret and historic Indo-Islamic complex in Mehrauli', type: 'Heritage' },
+          { name: 'India Gate', desc: 'Ceremonial war memorial arch anchoring Kartavya Path', type: 'Landmark' },
+          { name: 'Lotus Temple', desc: 'Baha\'i House of Worship shaped like a blooming marble lotus', type: 'Landmark' },
+          { name: 'Akshardham Temple', desc: 'Contemporary carved sandstone temple complex along the Yamuna', type: 'Temple' },
+          { name: 'Rashtrapati Bhavan', desc: 'Official residence of the President of India on Raisina Hill', type: 'Heritage' },
+        ]
+      },
+      {
+        name: 'Old Delhi',
+        type: 'Historic Quarter',
+        places: [
+          { name: 'Red Fort (Lal Qila)', desc: 'UNESCO-listed 17th-century red sandstone Mughal fortress in Shahjahanabad', type: 'Fort' },
+          { name: 'Jama Masjid', desc: 'Expansive sandstone and marble mosque built during Shah Jahan\'s reign', type: 'Mosque' },
+          { name: 'Chandni Chowk', desc: 'Centuries-old trading market noted for spices, textiles, and street food', type: 'Market' },
+          { name: 'Raj Ghat', desc: 'Serene riverside memorial dedicated to Mahatma Gandhi', type: 'Landmark' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // LAKSHADWEEP — Union Territory
+  // ══════════════════════════════════════════════════════════
+  {
+    state: 'Lakshadweep',
+    administrativeType: ADMIN_TYPES.UNION_TERRITORY,
+    nickname: 'Coral Islands of the Arabian Sea',
+    icon: '🐚',
+    gradient: 'linear-gradient(135deg, #123D36, #1A5E56)',
+    image: STATE_IMAGE_MAP['Lakshadweep'] || '',
+    description: 'Coral archipelago in the Arabian Sea known for shallow turquoise lagoons, reefs, and low-density island travel; visitor entry permits are required.',
+    verifiedSources: ['india.gov.in', 'incredibleindia.gov.in'],
+    cities: [
+      {
+        name: 'Kavaratti',
+        type: 'UT Capital Island',
+        places: [
+          { name: 'Kavaratti Lagoon Beach', desc: 'Sheltered coral lagoon shoreline suited for calm coastal visits', type: 'Beach' },
+          { name: 'Ujra Mosque', desc: 'Historic mosque recognized for intricate carved wooden ceiling artwork', type: 'Mosque' },
+          { name: 'Kavaratti Marine Aquarium', desc: 'Educational collection featuring reef fish and lagoon species', type: 'Museum' },
+        ]
+      },
+      {
+        name: 'Agatti & Bangaram',
+        type: 'Coral Atoll Islands',
+        places: [
+          { name: 'Agatti Island Lagoon', desc: 'Main air-entry island ringed by luminous blue lagoon water', type: 'Beach' },
+          { name: 'Bangaram Atoll', desc: 'Secluded coral islet reachable by boat from Agatti', type: 'Beach' },
+          { name: 'Kalpitti Island', desc: 'Small uninhabited coral island across the channel from Agatti', type: 'Nature' },
+        ]
+      },
+    ]
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // PUDUCHERRY — Union Territory
+  // ══════════════════════════════════════════════════════════
+  {
+    state: 'Puducherry',
+    administrativeType: ADMIN_TYPES.UNION_TERRITORY,
+    nickname: 'French Coastal Heritage',
+    icon: '🏛️',
+    gradient: 'linear-gradient(135deg, #123D36, #983E25)',
+    image: STATE_IMAGE_MAP['Puducherry'] || '',
+    description: 'Coastal Union Territory blending French colonial streetscapes, Tamil culture, spiritual centers, beaches, and ancient maritime archaeology.',
+    verifiedSources: ['india.gov.in', 'incredibleindia.gov.in'],
+    cities: [
+      {
+        name: 'Puducherry',
+        type: 'Coastal Heritage Town',
+        places: [
+          { name: 'White Town (French Quarter)', desc: 'Grid of heritage streets lined with ochre colonial facades and cafes', type: 'Heritage' },
+          { name: 'Promenade Beach (Rock Beach)', desc: 'Seafront boulevard running beside the Bay of Bengal', type: 'Beach' },
+          { name: 'Sri Aurobindo Ashram', desc: 'Contemplative spiritual community founded in 1926', type: 'Ashram' },
+          { name: 'Basilica of the Sacred Heart of Jesus', desc: 'Gothic Revival church featuring stained-glass panels', type: 'Church' },
+          { name: 'Paradise Beach', desc: 'Sandy spit reachable by ferry across the backwaters', type: 'Beach' },
+        ]
+      },
+      {
+        name: 'Auroville & Ariyankuppam',
+        type: 'Cultural & Archaeological',
+        places: [
+          { name: 'Matrimandir Viewing Area (Auroville)', desc: 'Public viewing path overlooking the golden globe of Auroville', type: 'Culture' },
+          { name: 'Arikamedu Archaeological Site', desc: 'Coastal ruins of an ancient Indo-Roman trading settlement', type: 'Heritage' },
+          { name: 'Chunnambar Boat House', desc: 'Backwater jetty providing ferry rides toward Paradise Beach', type: 'Nature' },
+        ]
+      },
+    ]
+  },
 ];
 
 export default indiaDestinations;
 
-// Helper to get total counts
+// Helper to get total counts, distinguishing states from union territories.
 export function getStats(data) {
   let totalPlaces = 0;
   let totalCities = 0;
-  data.forEach(state => {
-    totalCities += state.cities.length;
-    state.cities.forEach(city => {
+  let totalStates = 0;
+  let totalUnionTerritories = 0;
+  data.forEach(entry => {
+    const adminType = entry.administrativeType || STATE_ADMIN_META[entry.state]?.administrativeType || ADMIN_TYPES.STATE;
+    if (adminType === ADMIN_TYPES.UNION_TERRITORY) totalUnionTerritories += 1;
+    else totalStates += 1;
+    totalCities += entry.cities.length;
+    entry.cities.forEach(city => {
       totalPlaces += city.places.length;
     });
   });
-  return { totalStates: data.length, totalCities, totalPlaces };
+  return {
+    totalStates,
+    totalUnionTerritories,
+    totalEntries: data.length,
+    totalCities,
+    totalPlaces,
+  };
 }

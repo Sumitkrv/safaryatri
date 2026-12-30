@@ -1,0 +1,19 @@
+# Phase 21 — 01. Responsive Issue Register
+
+**Project:** Safar Hamara — Travel Agency  
+**Date:** 2026-12-29
+
+| ID | Route / Component | Viewport | Severity | Issue Description | Root Cause | Resolution | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| R21-01 | Global `body` (`src/index.css`) | All | High | `overflow-x: hidden` can disrupt `position: sticky` in WebKit/Chromium | Blanket horizontal clipping | Replaced with `overflow-x: clip` | Fixed |
+| R21-02 | `Navbar` (`src/index.css`) | `1024px`–`1179px` | Medium | 6-item `PRIMARY_NAV` risk of crowding with brand tagline & CTA | Static desktop gap across `1024px+` | Added tighter `1024px` gaps, font sizes, CTA padding; hid tagline `1024px`–`1179px` | Fixed (QA PASS) |
+| R21-03 | `WhatsAppFloat` vs `TripPlanner` | `1024px`–`1279px` | High | Floating WhatsApp overlapped `TripPlanner`'s `xl:hidden` fixed bottom bar | `WhatsAppFloat` reappeared at `lg` (`1024px`) while bar stayed visible until `xl` (`1280px`) | Added `isPlanTrip ? 'hidden xl:flex'` in `WhatsAppFloat.jsx` | Fixed (QA PASS) |
+| R21-04 | `InquiryStepper.jsx` | `320px`–`430px` | High | Horizontal pill strip clipped `"4 Contact"` and pushed `"5 Review"` off-screen; pill 4 later truncated to `Cont...` at `320px` | `flex min-w-max` + long `short` label `'Contact'` | Rebuilt mobile layout as `grid grid-cols-5`, `min-h-[46px]`, shortened pill 4 to `'Info'` | Fixed |
+| R21-05 | `SearchResults.jsx` | All | Medium | Sticky search bar slid `16px` under solid `84px` navbar; legacy `#00CFC8`/`#0EA5E9` styling; small mobile back button | Used `var(--nav-h-scrolled)` (`68px`) instead of `var(--nav-h)` (`84px`) | Updated to `var(--nav-h)`, re-skinned to Forest Green/Terracotta/Warm Ivory, `w-10 h-10` back button | Fixed (QA PASS) |
+| R21-06 | `DestinationPage.jsx` | All | High | Sticky tab bar clipped `16px` under solid `84px` navbar; mobile fixed summary bar lacked safe-area inset & accessible drawer close label; 22 residual cyan/aqua/teal tokens | Legacy `var(--nav-h-scrolled)` + legacy Tailwind palette | Fixed to `var(--nav-h)`, added `safe-area-inset-bottom`, `aria-label="Close trip summary"`, `w-10 h-10`, replaced all cyan/teal tokens with Forest Green/Gold/Sage | Fixed |
+| R21-07 | `DestinationPage.jsx` | All | Low | Sticky tab pill rendered `"1 Places"` instead of `"1 Place"` | Hardcoded plural suffix | Changed to `Place{selectedPlaces.length === 1 ? '' : 's'}` | Fixed |
+| R21-08 | `Contact.jsx` `#inquiry-form-section` | `320px`+ | Medium | Anchor jump clipped top half of `InquiryStepper` under fixed navbar | Missing `scroll-mt-*` | Added `scroll-mt-24` | Fixed |
+| R21-09 | `Overlays.jsx` & `.mobile-menu-panel` | Short / iOS Safari | Medium | Static `vh` heights jump when mobile address bar resizes; modal close `w-9 h-9` | No `dvh` or `safe-area-inset-bottom` | Added `100dvh`/`88dvh`/`86dvh` with `vh` fallbacks, `safe-area-inset-bottom`, `w-10 h-10` / `44×44` close buttons | Fixed |
+| R21-10 | `AboutPage.jsx` Hero | iOS Safari / Short | Low | `vh` hero height ignores dynamic address bar | Static `min-h-[72vh]` | Added `supports-[min-height:100svh]:min-h-[64svh]` fallback | Fixed |
+| R21-11 | `AdminDashboardPage.jsx` | `320px`–`768px` | Medium | Pagination & drawer close controls `32px–36px`; cramped 3-col newsletter KPI at `320px`; drawer `z-50` matched Navbar `z-index` | Small fixed button classes | Upgraded logout/pagination/drawer close to `40px` height, `z-[80]` drawer, compact responsive KPI padding | Fixed |
+| R21-12 | Minor deferred polish | Various | Low | `Tour Packages` hover dropdown slightly left-shifted at `1024px`; mobile `320px` WhatsApp FAB slightly touches `View Details` corner on initial scroll of `/search`; sticky rail `<select>` chevron right padding on `/packages/gold-experience` | Minor CSS spacing | Logged honestly as non-blocking polish items | Deferred |
